@@ -8081,7 +8081,7 @@ async function rpc(fn,args){const ctl=new AbortController(),t=setTimeout(()=>ctl
   if(!r.ok)return {error:'red'};const j=await r.json();return j&&typeof j==='object'?j:{error:'red'};}
  catch(e){return {error:'red'};}finally{clearTimeout(t);}}
 function netSave(){try{if(NET.sess)localStorage.setItem('gp3d_cuenta',JSON.stringify(NET.sess));else localStorage.removeItem('gp3d_cuenta');}catch(e){}}
-function acctSync(){acctSync0();if(typeof maintCheck==='function')maintCheck();}
+function acctSync(){acctSync0();if(typeof maintCheck==='function')maintCheck();if(typeof invWant==='function')invWant();}
 function acctSync0(){const s=NET.sess;$('acctTxt').textContent=s?'Conectado como '+s.u+' · tus mejores vueltas van al ranking online':'Sin cuenta: tus vueltas no van al ranking online';
  $('acctBtn').textContent=s?'Salir de mi cuenta':'Entrar a mi cuenta';
  // visitas: que el servidor sepa con que cuenta se esta jugando; a filcman se le muestra el ojo
@@ -8164,7 +8164,7 @@ function visDev(){return isTouch?(document.body.classList.contains('tab')?'table
 function visSt(){const r=/^(race|countdown|finished|paused)/.test(state);if(ONL.code)return ONL.inRace&&r?'online':'sala';return r?'carrera':'menu';}
 async function visPing(){if(VIS.busy)return;VIS.busy=true;try{
  const r=await rpc('gp_visit',{p_id:VIS.id,p_key:VIS.key,p_token:NET.sess?NET.sess.t:null,p_dev:visDev(),p_st:visSt(),p_code:ONL.code||null});
- if(r&&Number.isInteger(r.id)&&typeof r.key==='string'&&/^[0-9a-f]{24}$/.test(r.key)){VIS.id=r.id;VIS.key=r.key;}if(r&&r.inv)invShow(r.inv);if(r&&Array.isArray(r.resp))invResp(r.resp);if(r&&typeof r.car==='string')carGift(r.car,r.carDe,r.carProx===true,r.carOnl===true);if(r&&(r.vel==='turbo'||r.vel==='lento'||r.vel==='normal'))velGift(r.vel,r.velDe,r.velOnl===true,r.velNow===true);if(r&&r.kick===true)kickNow(r.kickDe);}catch(e){}finally{VIS.busy=false;}}
+ if(r&&Number.isInteger(r.id)&&typeof r.key==='string'&&/^[0-9a-f]{24}$/.test(r.key)){VIS.id=r.id;VIS.key=r.key;}if(r&&r.inv)invShow(r.inv);if(r&&Array.isArray(r.resp))invResp(r.resp);if(r&&typeof r.car==='string')carGift(r.car,r.carDe,r.carProx===true,r.carOnl===true);if(r&&(r.vel==='turbo'||r.vel==='lento'||r.vel==='normal'))velGift(r.vel,r.velDe,r.velOnl===true,r.velNow===true);if(r&&r.kick===true)kickNow(r.kickDe);if(r&&r.msg)msgShow(r.msg);}catch(e){}finally{VIS.busy=false;}}
 // v128: cartel "Estamos construyendo": con el cartel prendido solo juegan filcman y las cuentas que el deja; el juego pregunta al abrir,
 // cada 15 s, al entrar o salir de la cuenta y cuando le tocan el timbre. Si estabas corriendo (o en una sala online) te saca.
 // v129: el cartel es la imagen que hizo el usuario (pit stop, 1280x720); se carga recien la primera vez que se muestra
@@ -8204,7 +8204,7 @@ function reqShow(P){const box=$('reqBox'),key=P.map(p=>p.u+'@'+p.t).join('|');
 function visLoop(){clearTimeout(VIS.t);timEnsure();dlTick();if(!document.hidden)visPing();if(!document.hidden){maintCheck();reqCheck();if(Date.now()-VER.t>60000){VER.t=Date.now();verCheck();}else verShow();}VIS.t=setTimeout(visLoop,15000);}
 // v134: aviso de version nueva: en el sitio esta version.json con el numero de la ultima ({"v":134}); si es mas nueva que este juego aparece
 // un cartelito abajo (solo en la pantalla de inicio sin ventanas abiertas, nunca en carrera). Actualizar recarga con ?v=N para que no use la copia guardada.
-const GAME_V=172;var VER={n:0,hide:0,t:-1e9};
+const GAME_V=174;var VER={n:0,hide:0,t:-1e9};
 async function verCheck(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&Number.isInteger(j.v)&&j.v>GAME_V)VER.n=j.v;}}catch(e){}verShow();}
 function verShow(){$('verBar').classList.toggle('hidden',!(VER.n>GAME_V&&VER.n!==VER.hide&&state==='menu'&&!$('home').classList.contains('hidden')&&!document.querySelector('.modalwrap:not(.hidden)')));}
 $('verYes').onclick=()=>{location.href=location.pathname+'?v='+VER.n;};
@@ -8216,7 +8216,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)visLoop();
 // Si no se puede conectar (o hay mas de 200 jugadores a la vez) todo sigue llegando como antes, cada 15 s.
 const TIM={ws:null,u:'',hb:0,last:0,p:0};
 const timTopic=u=>'gp-tim-'+u;
-function timEnsure(){const u=NET.sess&&!document.hidden?NET.sess.u:'';if(u===TIM.u&&(TIM.ws||!u))return;timClose();if(!u||!OK_NAME.test(u))return;TIM.u=u;
+// v173: los invitados (sin cuenta) tambien tienen timbre: gp-tim-g-<numero de visita>
+const TIM_G=/^g-\d{1,12}$/;
+function timEnsure(){const u=document.hidden?'':NET.sess?NET.sess.u:(Number.isInteger(VIS.id)?'g-'+VIS.id:'');if(u===TIM.u&&(TIM.ws||!u))return;timClose();if(!u||!(OK_NAME.test(u)||TIM_G.test(u)))return;TIM.u=u;
  const ws=new WebSocket(NET.url.replace('https://','wss://')+'/realtime/v1/websocket?apikey='+encodeURIComponent(NET.key)+'&vsn=1.0.0');TIM.ws=ws;
  const send=(topic,event,payload,ref)=>{if(ws.readyState===1)ws.send(JSON.stringify({topic,event,payload,ref,join_ref:'1'}));};
  ws.onopen=()=>{send('realtime:'+timTopic(u),'phx_join',{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false}},'1');
@@ -8230,10 +8232,12 @@ function timClose(){const w=TIM.ws;TIM.ws=null;TIM.u='';clearInterval(TIM.hb);if
 function timRing(){const now=performance.now();if(now-TIM.last<2000){if(!TIM.p)TIM.p=setTimeout(()=>{TIM.p=0;timRing();},2050-(now-TIM.last));return;}
  if(VIS.busy){setTimeout(timRing,1000);return;}TIM.last=now;visPing();maintCheck();reqCheck();}
 // tocarle el timbre a alguien (filcman despues de regalarle algo, sacarlo o invitarlo; y el invitado cuando contesta)
-function timSend(u){if(!OK_NAME.test(u))return;fetch(NET.url+'/realtime/v1/api/broadcast',{method:'POST',headers:{'Content-Type':'application/json',apikey:NET.key},
+function timSend(u){if(!(OK_NAME.test(u)||TIM_G.test(u)))return;fetch(NET.url+'/realtime/v1/api/broadcast',{method:'POST',headers:{'Content-Type':'application/json',apikey:NET.key},
  body:JSON.stringify({messages:[{topic:timTopic(u),event:'ring',payload:{}}]})}).catch(()=>{});}
 // panel de filcman: quien esta ahora, cuantas entradas hoy y las ultimas
 const VST={menu:'en el menú',carrera:'corriendo',online:'corriendo online',sala:'en una sala online'};
+// v173: destino de los regalos: el nombre de la cuenta o '#'+numero de visita de un invitado (sin cuenta)
+const visOK=u=>typeof u==='string'&&(OK_NAME.test(u)||/^#\d{1,12}$/.test(u)),visG=u=>u[0]==='#',visNm=u=>visG(u)?'el invitado':u,visRing=u=>timSend(visG(u)?'g-'+u.slice(1):u);
 function visMine(){return !!(NET.sess&&NET.sess.u.toLowerCase()==='filcman');}
 function visHM(t){const d=new Date(t);return isNaN(d)?'':d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false});}
 async function visAdmin(render){const b=$('visBtn');if(!visMine()){b.classList.add('hidden');return;}
@@ -8247,7 +8251,7 @@ async function visAdmin(render){const b=$('visBtn');if(!visMine()){b.classList.a
  let ma=null;try{ma=await rpc('gp_maint_admin',{p_token:NET.sess.t});}catch(e){}
  const mOn=!!(ma&&ma.on===true),mAl=ma&&Array.isArray(ma.allowed)?ma.allowed.filter(u=>typeof u==='string'&&OK_NAME.test(u)):[],mSet=new Set(mAl.map(u=>u.toLowerCase())),mPed=ma&&Array.isArray(ma.pedidos)?ma.pedidos.filter(p=>p&&typeof p.u==='string'&&OK_NAME.test(p.u)):[];reqShow(mPed);
  VIS.newest=cu.reduce((m,c)=>Math.max(m,Date.parse(c.creada)||0),VIS.newest||0);
- const nm=u=>typeof u==='string'?esc(u):'<i>sin cuenta</i>',dv=d=>esc(String(d||''));
+ const nm=u=>typeof u==='string'?esc(u):'<i>Invitado</i>',dv=d=>esc(String(d||''));
  // salas online con gente adentro ahora: quienes estan, si estan corriendo y el boton para unirse
  let h='<h4>Cartel "Estamos construyendo"</h4><div class="r"><b>'+(mOn?'🚧 Prendido: solo juegan los que dejás':'Apagado: todos juegan')+'</b><button class="btn sm" data-maint="'+(mOn?0:1)+'">'+(mOn?'Apagar':'Prender')+'</button></div>'+
   '<p class="hint">'+(mAl.length?'Pueden jugar igual: '+mAl.map(esc).join(', '):'Tocá «Deja» en una cuenta (abajo) para que pueda jugar con el cartel prendido.')+'</p>'+
@@ -8256,10 +8260,12 @@ async function visAdmin(render){const b=$('visBtn');if(!visMine()){b.classList.a
    return '<div class="r sala"><b>'+esc(s.code)+'<small> · de '+nm(s.host)+'</small></b><span>'+J.map(j=>nm(j.u)).join(', ')+' · '+(s.corriendo?'corriendo':'esperando')+'</span>'+
     (aca?'<em>estás acá</em>':'<button class="btn sm" data-join="'+esc(s.code)+'">Unirse</button>')+'</div>';}).join(''):'<p class="hint">No hay nadie jugando online.</p>');
  // boton Invitar: solo a los que tienen cuenta, no estan corriendo online y no estan en tu sala
- const canInv=v=>typeof v.u==='string'&&OK_NAME.test(v.u)&&v.u.toLowerCase()!=='filcman'&&v.st!=='online'&&(!ONL.code||v.code!==ONL.code);
+ const canInv=v=>(typeof v.u==='string'&&OK_NAME.test(v.u)&&v.u.toLowerCase()!=='filcman'&&v.st!=='online'&&(!ONL.code||v.code!==ONL.code))||(v.u==null&&Number.isInteger(v.vid)&&v.st!=='online'&&v.st!=='sala');
+ // v173: a los invitados (sin cuenta) se les manda con '#'+numero de visita
+ const tgt=v=>typeof v.u==='string'?v.u:'#'+v.vid;
  // boton Auto: a cualquiera con cuenta (aunque este corriendo, contra la compu u online)
- const canCar=v=>typeof v.u==='string'&&OK_NAME.test(v.u)&&v.u.toLowerCase()!=='filcman';
- h+='<h4>Ahora ('+ah.length+')</h4>'+(ah.length?ah.map(v=>'<div class="r"><b>'+nm(v.u)+'</b><span>'+dv(v.dev)+' · '+(VST[v.st]||'')+' · desde '+visHM(v.desde)+'</span>'+(canInv(v)?'<button class="btn sm" data-inv="'+esc(v.u)+'">Invitar</button>':'')+(canCar(v)?'<button class="btn sm" data-car="'+esc(v.u)+'">Auto</button>':'')+'</div>').join(''):'<p class="hint">No hay nadie.</p>');
+ const canCar=v=>(typeof v.u==='string'&&OK_NAME.test(v.u)&&v.u.toLowerCase()!=='filcman')||(v.u==null&&Number.isInteger(v.vid));
+ h+='<h4>Ahora ('+ah.length+')</h4>'+(ah.length?ah.map(v=>'<div class="r"><b>'+nm(v.u)+'</b><span>'+dv(v.dev)+' · '+(VST[v.st]||'')+' · desde '+visHM(v.desde)+'</span>'+(canInv(v)?'<button class="btn sm" data-inv="'+esc(tgt(v))+'">Invitar</button>':'')+(canCar(v)?'<button class="btn sm" data-car="'+esc(tgt(v))+'">Auto</button>':'')+'</div>').join(''):'<p class="hint">No hay nadie.</p>');
  // boton Proxima: auto o velocidad para su proxima carrera offline (le llega aunque entre dias despues)
  const pend=c=>[Object.prototype.hasOwnProperty.call(GIFT,c.auto)?GIFT[c.auto]:'',Object.prototype.hasOwnProperty.call(VEL,c.vel)?VEL[c.vel]:''].filter(Boolean).join(' + ');
  h+='<h4>Todas las cuentas ('+cu.length+(nNew?' · '+nNew+(nNew>1?' nuevas':' nueva'):'')+')</h4>'+(cu.length?cu.map(c=>'<div class="r"><b>'+esc(c.u)+(isNew(c)?'<i class="new">NEW</i>':'')+'</b><span>'+visAgo(c.ultima)+
@@ -8290,25 +8296,30 @@ $('visPad').addEventListener('keydown',e=>{if(e.key==='Escape')visHide();});
 // La invitacion le llega con su aviso de visita (cada 15 s) y la respuesta vuelve con el de filcman.
 const INV={seen:new Set(),cur:null,t:0};
 function invShow(inv){if(!inv||!Number.isInteger(inv.id)||INV.seen.has(inv.id)||typeof inv.from!=='string'||!OK_NAME.test(inv.from)||typeof inv.code!=='string'||!/^[A-Z0-9]{5}$/.test(inv.code))return;
- if(ONL.code||!NET.sess)return;INV.seen.add(inv.id);INV.cur=inv;
+ if(ONL.code||(!NET.sess&&!inv.guest))return;INV.seen.add(inv.id);INV.cur=inv;
  $('invTxt').textContent='✦ '+inv.from+' te invita a una carrera online ✦';$('invBar').classList.remove('hidden');
  clearTimeout(INV.t);INV.t=setTimeout(()=>invAnswer(false),90000);}
 function invAnswer(yes){const inv=INV.cur;if(!inv)return;INV.cur=null;clearTimeout(INV.t);$('invBar').classList.add('hidden');
- if(NET.sess)rpc('gp_invite_answer',{p_token:NET.sess.t,p_id:inv.id,p_yes:!!yes}).then(()=>timSend(inv.from));
- if(!yes||!NET.sess)return;
+ if(NET.sess&&!inv.guest)rpc('gp_invite_answer',{p_token:NET.sess.t,p_id:inv.id,p_yes:!!yes}).then(()=>timSend(inv.from));
+ if(!yes)return;
+ if(!NET.sess){INV.want={code:inv.code,t:Date.now()};if(state!=='menu')goMenu();olOpen();olMsg('Para correr online con '+inv.from+' entrá a tu cuenta o hacete una: después entrás solo a la sala','ok');return;}
  if(state!=='menu')goMenu();// estaba corriendo contra la compu: sale de esa carrera
  $('onlinePad').classList.remove('hidden');olView('home');$('olCode').value=inv.code;olJoin();}
+// v173: un invitado que acepto y despues entro a su cuenta (o se hizo una): entra solo a la sala (hasta 5 minutos despues)
+function invWant(){const w=INV.want;if(!w||!NET.sess)return;INV.want=null;if(Date.now()-w.t>300000||ONL.code)return;
+ $('onlinePad').classList.remove('hidden');olView('home');$('olCode').value=w.code;olJoin();}
 // a filcman: si aceptaron o no
 function invResp(L){for(const x of L){if(!x||typeof x.u!=='string'||!OK_NAME.test(x.u))continue;
  const t=x.st==='si'?x.u+' aceptó tu invitación: está entrando…':x.u+' no aceptó la invitación';
  if(state==='menu')olMsg(t,x.st==='si'?'ok':'bad');else showMsg(t,2600);}}
 // filcman invita: si no esta en una sala crea una (queda esperando ahi) y le manda la invitacion
-async function visInvite(u,btn){if(!OK_NAME.test(u)||NET.busy||!visMine())return;btn.disabled=true;btn.textContent='…';
+async function visInvite(u,btn){if(!visOK(u)||NET.busy||!visMine())return;btn.disabled=true;btn.textContent='…';
  if(!ONL.code)await olCreate();
  if(!ONL.code){btn.disabled=false;btn.textContent='Invitar';return;}
- const r=await rpc('gp_invite',{p_token:NET.sess.t,p_to:u,p_code:ONL.code});
- if(r&&r.ok){timSend(u);visHide();$('onlinePad').classList.remove('hidden');olView('lobby');olRender();olMsg('Invitaste a '+u+': le llega en unos segundos','ok');return;}
- btn.disabled=false;btn.textContent='Invitar';olMsg(r&&r.error==='muchas'?'Mandaste muchas invitaciones: esperá un rato':'No se pudo invitar a '+u,'bad');}
+ const r=visG(u)?await rpc('gp_guest_give',{p_token:NET.sess.t,p_visit:+u.slice(1),p_kind:'inv',p_val:null,p_show:false,p_name:null,p_prox:false,p_now:false,p_code:ONL.code})
+  :await rpc('gp_invite',{p_token:NET.sess.t,p_to:u,p_code:ONL.code});
+ if(r&&r.ok){visRing(u);visHide();$('onlinePad').classList.remove('hidden');olView('lobby');olRender();olMsg('Invitaste a '+visNm(u)+': le llega en unos segundos'+(visG(u)?' (para entrar tiene que hacerse una cuenta)':''),'ok');return;}
+ btn.disabled=false;btn.textContent='Invitar';olMsg(r&&r.error==='muchas'?'Mandaste muchas invitaciones: esperá un rato':'No se pudo invitar a '+visNm(u),'bad');}
 for(const [id,yes] of [['invYes',true],['invNo',false]]){const el=$(id),fn=()=>invAnswer(yes);el.onclick=fn;el.addEventListener('touchstart',e=>{e.preventDefault();fn();},{passive:false});}
 // filcman le pone un auto a alguien desde el ojito (boton Auto). Le llega con su aviso de visita (cada 15 s). filcman elige si dice
 // que fue el ("✦ filcman te puso el Superauto ✦") o no (solo el nombre del auto). En el menu queda para la proxima carrera (y el cartel
@@ -8330,7 +8341,7 @@ function giftNextSave(o){lsSet(GN_KEY,o);}
 // el nombre que aparece en "✦ … te puso el Superauto ✦": lo escribe filcman (letras, numeros, espacios, tildes y algunos signos; hasta 20)
 const DE_RE=/^[A-Za-z0-9 áéíóúÁÉÍÓÚñÑüÜ._!¡?¿-]{1,20}$/;
 function okDe(s){s=typeof s==='string'?s.trim():'';return DE_RE.test(s)?s:'';}
-function velGift(v,de,onl,now){if(!NET.sess)return;if(now){velNow(v,de);return;}if(!Object.prototype.hasOwnProperty.call(VEL,v))return;lsSet(GV_KEY,{u:NET.sess.u,v,de:okDe(de),onl:!!onl});}
+function velGift(v,de,onl,now){if(now){velNow(v,de);return;}if(!Object.prototype.hasOwnProperty.call(VEL,v))return;lsSet(GV_KEY,{u:NET.sess?NET.sess.u:'',v,de:okDe(de),onl:!!onl});}
 // velocidad en el momento (v71): si esta corriendo le cambia ya (turbo, mas lento o normal); en el menu queda para la carrera que largue.
 // El turbo puesto asi anula la vuelta en la que se lo ponen (no vale para records); "normal" saca solo lo que le puso filcman.
 function velNow(v,de){if(!Object.prototype.hasOwnProperty.call(VELN,v))return;de=okDe(de);
@@ -8343,21 +8354,21 @@ function velNow(v,de){if(!Object.prototype.hasOwnProperty.call(VELN,v))return;de
 // al largar: si hay un auto o una velocidad guardados para esta cuenta, se ponen ahora (y se borran). Solo en carreras offline,
 // salvo que filcman haya marcado "que tambien valga online" (onl): entonces en la primera que corra. Online se avisa a los demas
 // el auto nuevo (evento 'auto'), asi lo ven igual; la velocidad no hace falta (ven como anda).
-function giftNext(){if(!NET.sess)return;const on=!!sess.online;
- const o=giftNextLoad();if(o&&o.u===NET.sess.u&&(!on||o.onl)){giftNextSave(null);giftFlags(CODE,o.k);CODE.de=okDe(o.de);
-  if(on)rtSend('auto',{u:NET.sess.u,k:o.k,de:CODE.de||undefined});}
- const s=lsGet(GV_KEY);if(s&&s.u===NET.sess.u&&(!on||s.onl)&&Object.prototype.hasOwnProperty.call(VEL,s.v)){lsSet(GV_KEY,null);CODE.vel=s.v;if(s.v==='turbo')CODE.on=true;CODE.velDe=okDe(s.de);}}
+function giftNext(){const on=!!sess.online,me=NET.sess?NET.sess.u:'';// v173: me '' = invitado (sin cuenta)
+ const o=giftNextLoad();if(o&&o.u===me&&(!on||o.onl)){giftNextSave(null);giftFlags(CODE,o.k);CODE.de=okDe(o.de);
+  if(on&&NET.sess)rtSend('auto',{u:NET.sess.u,k:o.k,de:CODE.de||undefined});}
+ const s=lsGet(GV_KEY);if(s&&s.u===me&&(!on||s.onl)&&Object.prototype.hasOwnProperty.call(VEL,s.v)){lsSet(GV_KEY,null);CODE.vel=s.v;if(s.v==='turbo')CODE.on=true;CODE.velDe=okDe(s.de);}}
 // v93: filcman te saca de la carrera (menu Auto del ojito): sale el aviso y a los 2 s volves al menu (online tambien sale de la sala).
 // Si estas en el menu no pasa nada
 function kickNow(de){de=okDe(de);const racing=()=>/^(race|countdown|finished|paused)/.test(state);if(!racing()||!player)return;
  showMsg('✦ '+(de?de+' te sacó de la carrera':'Saliste de la carrera')+' ✦',2200);
  setTimeout(()=>{if(!racing())return;if(ONL.code)olAbandon();else goMenu();},2200);}
-function carGift(k,de,prox,onl){if(!Object.prototype.hasOwnProperty.call(GIFT,k)||!NET.sess)return;de=okDe(de);
- if(prox){giftNextSave({u:NET.sess.u,k,de,onl:!!onl});return;}
+function carGift(k,de,prox,onl){if(!Object.prototype.hasOwnProperty.call(GIFT,k))return;de=okDe(de);
+ if(prox){giftNextSave({u:NET.sess?NET.sess.u:'',k,de,onl:!!onl});return;}
  giftFlags(CODE,k);CODE.de=de;
  if(state==='menu'){buildRace();return;}
  if(!player||!cars.includes(player))return;swapCar(player);showMsg('✦ '+(de?de+' te puso el '+GIFT[k]:GIFT[k])+' ✦',de?2800:2200);
- if(ONL.inRace)rtSend('auto',{u:NET.sess.u,k,de:de||undefined});}
+ if(ONL.inRace&&NET.sess)rtSend('auto',{u:NET.sess.u,k,de:de||undefined});}
 // el menu chiquito con los autos, abajo del jugador. next (boton Proxima de "Todas las cuentas"): siempre para su proxima carrera,
 // y ademas Turbo o Mas lento. "Que también valga online": le toca en la primera que corra (offline u online); si no, solo offline.
 // Con "Que diga quién se lo puso" sale el nombre que escribas (al principio, filcman)
@@ -8366,7 +8377,9 @@ function visCarMenu(u,btn,next){const row=btn.closest('.r');const nx=row.nextEle
  for(const o of $('visBody').querySelectorAll('.r.cars'))o.remove();
  const d=document.createElement('div');d.className='r cars';
  d.innerHTML=(next?'<span class="t">Para su próxima carrera:</span>':'')+Object.keys(GIFT).map(k=>'<button class="btn sm" data-k="'+k+'">'+esc(GIFT[k])+'</button>').join('')+
-  (next?Object.keys(VEL).map(v=>'<button class="btn sm vel" data-v="'+v+'">'+esc(VEL[v])+'</button>').join(''):'<span class="t">Velocidad (le cambia en el momento, aunque esté corriendo):</span>'+Object.keys(VELN).map(v=>'<button class="btn sm vel" data-v="'+v+'">'+esc(VELN[v])+'</button>').join('')+'<span class="t">Carrera (si está corriendo, vuelve al menú):</span><button class="btn sm kick" data-x="kick">Sacar de la carrera</button>')+
+  (next?Object.keys(VEL).map(v=>'<button class="btn sm vel" data-v="'+v+'">'+esc(VEL[v])+'</button>').join(''):'<span class="t">Velocidad (le cambia en el momento, aunque esté corriendo):</span>'+Object.keys(VELN).map(v=>'<button class="btn sm vel" data-v="'+v+'">'+esc(VELN[v])+'</button>').join('')+'<span class="t">Carrera (si está corriendo, vuelve al menú):</span><button class="btn sm kick" data-x="kick">Sacar de la carrera</button>'+
+   '<span class="t">En su pantalla (fondo negro, unos segundos):</span><button class="btn sm" data-x="foto">📷 Foto</button><input type="file" accept="image/*" class="hidden" data-f="foto">'+
+   '<input class="de mt" type="text" maxlength="120" autocomplete="off" placeholder="Escribí una frase" style="min-width:12em"><button class="btn sm" data-x="texto">✍️ Mandar texto</button>')+
   '<label class="yo"><input type="checkbox" data-o="yo"'+(VIS.yo?' checked':'')+'> Que diga quién se lo puso:</label>'+
   '<input class="de" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="filcman" value="'+esc(visDeName())+'">'+
   (next?'':'<label class="yo"><input type="checkbox" data-o="prox"'+(VIS.prox?' checked':'')+'> Para su próxima carrera (no ahora)</label>')+
@@ -8384,18 +8397,53 @@ function visCarMenu(u,btn,next){const row=btn.closest('.r');const nx=row.nextEle
   if(!now&&b.dataset.v==='normal'){const m=d.querySelector('.m');m.textContent='Normal es solo para ahora: sacá la marca de "para su próxima carrera"';m.className='m bad';return;}
   visGiveSpeed(u,b.dataset.v,d,w,co.checked,now);};
  // v93: sacarlo de la carrera que esta corriendo (si esta en el menu no le pasa nada)
- for(const b of d.querySelectorAll('[data-x="kick"]'))b.onclick=()=>{const w=who();if(w===null)return bad();visKick(u,d,w);};}
+ for(const b of d.querySelectorAll('[data-x="kick"]'))b.onclick=()=>{const w=who();if(w===null)return bad();visKick(u,d,w);};
+ // v174: foto o texto que le aparece en la pantalla
+ const fi=d.querySelector('[data-f="foto"]'),mt=d.querySelector('input.mt');
+ for(const b of d.querySelectorAll('[data-x="foto"]'))b.onclick=()=>fi.click();
+ if(fi)fi.onchange=async()=>{const f=fi.files&&fi.files[0];fi.value='';if(!f)return;const w=who();if(w===null)return bad();const m=d.querySelector('.m');m.textContent='Preparando la foto…';m.className='m';
+  const url=await msgPhoto(f);if(!url){m.textContent='No pude abrir esa foto';m.className='m bad';return;}visSendMsg(u,'foto',url,d,w);};
+ for(const b of d.querySelectorAll('[data-x="texto"]'))b.onclick=()=>{const t=(mt.value||'').trim();const m=d.querySelector('.m');if(!t){m.textContent='Escribí algo primero';m.className='m bad';return;}
+  const w=who();if(w===null)return bad();visSendMsg(u,'texto',t.slice(0,120),d,w);};
+ if(mt)mt.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();d.querySelector('[data-x="texto"]').click();}};}
+// v174: la foto se achica en el juego antes de mandarla (lado mas largo 1024, JPEG; si pasa de ~300 KB, mas chica)
+function msgPhoto(file){return new Promise(res=>{const rd=new FileReader();rd.onerror=()=>res(null);rd.onload=()=>{const im=new Image();im.onerror=()=>res(null);im.onload=()=>{
+  for(const [L,q] of [[1024,0.78],[900,0.65],[720,0.6],[560,0.55]]){const k=Math.min(1,L/Math.max(im.width,im.height)),c=cvs(Math.max(1,Math.round(im.width*k)),Math.max(1,Math.round(im.height*k))),x=c.getContext('2d');
+   x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',q);if(u.length<=390000)return res(u);}res(null);};im.src=rd.result;};rd.readAsDataURL(file);});}
+async function visSendMsg(u,kind,body,d,who){if(!visOK(u)||!visMine())return;const m=d.querySelector('.m');for(const b of d.querySelectorAll('button'))b.disabled=true;m.textContent='Mandando…';m.className='m';
+ let r=null;try{r=await rpc('gp_send_msg',{p_token:NET.sess.t,p_to:visG(u)?null:u,p_visit:visG(u)?+u.slice(1):null,p_kind:kind,p_body:body,p_show:!!who,p_name:who||null});}catch(e){}
+ if(r&&r.ok)visRing(u);for(const b of d.querySelectorAll('button'))b.disabled=false;
+ m.textContent=r&&r.ok?(kind==='foto'?'Foto':'Texto')+' para '+visNm(u)+visWho(who)+': le aparece en menos de 15 segundos':'No se pudo mandar'+(r&&r.error==='foto'?' (la foto es muy grande)':'');m.className='m'+(r&&r.ok?' ok':' bad');}
+// v174: lo que manda filcman aparece en pantalla completa, fondo negro: una foto o una frase en letras grandes.
+// Se va solo (texto 6 s, foto 8 s) o tocando la pantalla. Si es nuevo reemplaza al que estaba.
+const MSGV={t:0};
+function msgShow(m){if(!m||(m.kind!=='texto'&&m.kind!=='foto')||typeof m.body!=='string')return;
+ if(m.kind==='foto'&&!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.body))return;
+ let o=$('fmsg');if(!o){o=document.createElement('div');o.id='fmsg';
+  o.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4vmin;box-sizing:border-box;cursor:pointer;touch-action:none';
+  o.addEventListener('pointerdown',e=>{e.preventDefault();msgHide();});document.body.appendChild(o);}
+ o.innerHTML='';const de=okDe(m.de);
+ if(m.kind==='texto'){const t=document.createElement('div');t.textContent=m.body.slice(0,120);
+  t.style.cssText='color:#fff;font-weight:900;text-align:center;line-height:1.1;font-size:clamp(34px,'+(m.body.length>40?6:9)+'vmin,140px);word-break:break-word;max-width:94vw;text-transform:none';o.appendChild(t);}
+ else{const im=document.createElement('img');im.src=m.body;im.alt='';im.style.cssText='display:block;max-width:92vw;max-height:'+(de?'82vh':'90vh')+';width:auto;height:auto;object-fit:contain';o.appendChild(im);}
+ if(de){const c=document.createElement('div');c.textContent='✦ '+de+' te mandó esto ✦';c.style.cssText='color:#cfd3da;font-size:clamp(14px,2.6vmin,22px);margin-top:2vmin;font-weight:700';o.appendChild(c);}
+ const x=document.createElement('div');x.textContent='✕';x.style.cssText='position:absolute;top:2vmin;right:3vmin;color:#888;font-size:clamp(22px,4vmin,34px)';o.appendChild(x);
+ o.style.display='flex';clearTimeout(MSGV.t);MSGV.t=setTimeout(msgHide,m.kind==='foto'?8000:6000);}
+function msgHide(){clearTimeout(MSGV.t);const o=$('fmsg');if(o){o.style.display='none';o.innerHTML='';}}
 const visWho=w=>w?' (dice "'+w+' te puso…")':' (no dice quién fue)';
 const visWhen=onl=>': lo va a tener en su próxima carrera'+(onl?' (offline u online)':' offline');
-async function visGiveSpeed(u,v,d,who,onl,now){if(!OK_NAME.test(u)||!visMine())return;const m=d.querySelector('.m');for(const b of d.querySelectorAll('button'))b.disabled=true;m.textContent='…';
- const r=await rpc('gp_give_speed',{p_token:NET.sess.t,p_to:u,p_vel:v,p_show:!!who,p_name:who||null,p_online:!!onl,p_now:!!now});if(r&&r.ok&&now)timSend(u);for(const b of d.querySelectorAll('button'))b.disabled=false;
- m.textContent=r&&r.ok?VELN[v]+' para '+u+visWho(who)+(now?': le cambia en menos de 15 segundos':visWhen(onl)):'No se pudo';m.className='m'+(r&&r.ok?' ok':' bad');}
-async function visKick(u,d,who){if(!OK_NAME.test(u)||!visMine())return;const m=d.querySelector('.m');for(const b of d.querySelectorAll('button'))b.disabled=true;m.textContent='…';
- const r=await rpc('gp_kick',{p_token:NET.sess.t,p_to:u,p_show:!!who,p_name:who||null});if(r&&r.ok)timSend(u);for(const b of d.querySelectorAll('button'))b.disabled=false;
- m.textContent=r&&r.ok?u+' sale de la carrera en menos de 15 segundos'+(who?' (dice "'+who+' te sacó de la carrera")':' (no dice quién fue)'):'No se pudo';m.className='m'+(r&&r.ok?' ok':' bad');}
-async function visGiveCar(u,k,d,who,prox,onl){if(!OK_NAME.test(u)||!visMine())return;const m=d.querySelector('.m');for(const b of d.querySelectorAll('button'))b.disabled=true;m.textContent='…';
- const r=await rpc('gp_give_car',{p_token:NET.sess.t,p_to:u,p_car:k,p_show:!!who,p_prox:!!prox,p_name:who||null,p_online:!!onl});if(r&&r.ok&&!prox)timSend(u);for(const b of d.querySelectorAll('button'))b.disabled=false;
- m.textContent=r&&r.ok?GIFT[k]+' para '+u+visWho(who)+(prox?visWhen(onl):': le llega en menos de 15 segundos'):'No se pudo';m.className='m'+(r&&r.ok?' ok':' bad');}
+async function visGiveSpeed(u,v,d,who,onl,now){if(!visOK(u)||!visMine())return;const m=d.querySelector('.m');for(const b of d.querySelectorAll('button'))b.disabled=true;m.textContent='…';
+ const r=visG(u)?await rpc('gp_guest_give',{p_token:NET.sess.t,p_visit:+u.slice(1),p_kind:'vel',p_val:v,p_show:!!who,p_name:who||null,p_prox:false,p_now:!!now,p_code:null})
+  :await rpc('gp_give_speed',{p_token:NET.sess.t,p_to:u,p_vel:v,p_show:!!who,p_name:who||null,p_online:!!onl,p_now:!!now});if(r&&r.ok&&now)visRing(u);for(const b of d.querySelectorAll('button'))b.disabled=false;
+ m.textContent=r&&r.ok?VELN[v]+' para '+visNm(u)+visWho(who)+(now?': le cambia en menos de 15 segundos':visWhen(onl)):'No se pudo';m.className='m'+(r&&r.ok?' ok':' bad');}
+async function visKick(u,d,who){if(!visOK(u)||!visMine())return;const m=d.querySelector('.m');for(const b of d.querySelectorAll('button'))b.disabled=true;m.textContent='…';
+ const r=visG(u)?await rpc('gp_guest_give',{p_token:NET.sess.t,p_visit:+u.slice(1),p_kind:'kick',p_val:null,p_show:!!who,p_name:who||null,p_prox:false,p_now:false,p_code:null})
+  :await rpc('gp_kick',{p_token:NET.sess.t,p_to:u,p_show:!!who,p_name:who||null});if(r&&r.ok)visRing(u);for(const b of d.querySelectorAll('button'))b.disabled=false;
+ m.textContent=r&&r.ok?visNm(u)+' sale de la carrera en menos de 15 segundos'+(who?' (dice "'+who+' te sacó de la carrera")':' (no dice quién fue)'):'No se pudo';m.className='m'+(r&&r.ok?' ok':' bad');}
+async function visGiveCar(u,k,d,who,prox,onl){if(!visOK(u)||!visMine())return;const m=d.querySelector('.m');for(const b of d.querySelectorAll('button'))b.disabled=true;m.textContent='…';
+ const r=visG(u)?await rpc('gp_guest_give',{p_token:NET.sess.t,p_visit:+u.slice(1),p_kind:'car',p_val:k,p_show:!!who,p_name:who||null,p_prox:!!prox,p_now:false,p_code:null})
+  :await rpc('gp_give_car',{p_token:NET.sess.t,p_to:u,p_car:k,p_show:!!who,p_prox:!!prox,p_name:who||null,p_online:!!onl});if(r&&r.ok&&(!prox||visG(u)))visRing(u);for(const b of d.querySelectorAll('button'))b.disabled=false;
+ m.textContent=r&&r.ok?GIFT[k]+' para '+visNm(u)+visWho(who)+(prox?(visG(u)?': lo va a tener en su próxima carrera (en ese celu o compu)':visWhen(onl)):': le llega en menos de 15 segundos'):'No se pudo';m.className='m'+(r&&r.ok?' ok':' bad');}
 // cada 30 s se actualiza (si tenes abierto el menu de un jugador no se redibuja, para no cerrartelo)
 setInterval(()=>{if(visMine()&&state==='menu')visAdmin(!$('visPad').classList.contains('hidden')&&!$('visBody').querySelector('.r.cars'));},30000);
 // las visitas arrancan cuando ya se cargo todo el juego (necesitan los datos del online, que se definen mas abajo)
