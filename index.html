@@ -8204,7 +8204,7 @@ function reqShow(P){const box=$('reqBox'),key=P.map(p=>p.u+'@'+p.t).join('|');
 function visLoop(){clearTimeout(VIS.t);timEnsure();dlTick();if(!document.hidden)visPing();if(!document.hidden){maintCheck();reqCheck();if(Date.now()-VER.t>60000){VER.t=Date.now();verCheck();}else verShow();}VIS.t=setTimeout(visLoop,15000);}
 // v134: aviso de version nueva: en el sitio esta version.json con el numero de la ultima ({"v":134}); si es mas nueva que este juego aparece
 // un cartelito abajo (solo en la pantalla de inicio sin ventanas abiertas, nunca en carrera). Actualizar recarga con ?v=N para que no use la copia guardada.
-const GAME_V=174;var VER={n:0,hide:0,t:-1e9};
+const GAME_V=175;var VER={n:0,hide:0,t:-1e9};
 async function verCheck(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&Number.isInteger(j.v)&&j.v>GAME_V)VER.n=j.v;}}catch(e){}verShow();}
 function verShow(){$('verBar').classList.toggle('hidden',!(VER.n>GAME_V&&VER.n!==VER.hide&&state==='menu'&&!$('home').classList.contains('hidden')&&!document.querySelector('.modalwrap:not(.hidden)')));}
 $('verYes').onclick=()=>{location.href=location.pathname+'?v='+VER.n;};
@@ -8415,7 +8415,7 @@ async function visSendMsg(u,kind,body,d,who){if(!visOK(u)||!visMine())return;con
  if(r&&r.ok)visRing(u);for(const b of d.querySelectorAll('button'))b.disabled=false;
  m.textContent=r&&r.ok?(kind==='foto'?'Foto':'Texto')+' para '+visNm(u)+visWho(who)+': le aparece en menos de 15 segundos':'No se pudo mandar'+(r&&r.error==='foto'?' (la foto es muy grande)':'');m.className='m'+(r&&r.ok?' ok':' bad');}
 // v174: lo que manda filcman aparece en pantalla completa, fondo negro: una foto o una frase en letras grandes.
-// Se va solo (texto 6 s, foto 8 s) o tocando la pantalla. Si es nuevo reemplaza al que estaba.
+// Se va sola a los 4 s (v175, pedido del usuario) o tocando la pantalla. Si es nuevo reemplaza al que estaba.
 const MSGV={t:0};
 function msgShow(m){if(!m||(m.kind!=='texto'&&m.kind!=='foto')||typeof m.body!=='string')return;
  if(m.kind==='foto'&&!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.body))return;
@@ -8428,7 +8428,7 @@ function msgShow(m){if(!m||(m.kind!=='texto'&&m.kind!=='foto')||typeof m.body!==
  else{const im=document.createElement('img');im.src=m.body;im.alt='';im.style.cssText='display:block;max-width:92vw;max-height:'+(de?'82vh':'90vh')+';width:auto;height:auto;object-fit:contain';o.appendChild(im);}
  if(de){const c=document.createElement('div');c.textContent='✦ '+de+' te mandó esto ✦';c.style.cssText='color:#cfd3da;font-size:clamp(14px,2.6vmin,22px);margin-top:2vmin;font-weight:700';o.appendChild(c);}
  const x=document.createElement('div');x.textContent='✕';x.style.cssText='position:absolute;top:2vmin;right:3vmin;color:#888;font-size:clamp(22px,4vmin,34px)';o.appendChild(x);
- o.style.display='flex';clearTimeout(MSGV.t);MSGV.t=setTimeout(msgHide,m.kind==='foto'?8000:6000);}
+ o.style.display='flex';clearTimeout(MSGV.t);MSGV.t=setTimeout(msgHide,4000);}
 function msgHide(){clearTimeout(MSGV.t);const o=$('fmsg');if(o){o.style.display='none';o.innerHTML='';}}
 const visWho=w=>w?' (dice "'+w+' te puso…")':' (no dice quién fue)';
 const visWhen=onl=>': lo va a tener en su próxima carrera'+(onl?' (offline u online)':' offline');
