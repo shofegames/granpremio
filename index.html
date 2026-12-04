@@ -438,6 +438,37 @@ body.touch.tab #olNet{top:calc(env(safe-area-inset-top,0px) + 184px);right:calc(
 .rxp .bar{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:5px;overflow:hidden}
 .rxp .bar i{display:block;height:100%;background:var(--accent)}
 #huPad{z-index:25}.hu-modal{width:min(720px,94vw)}
+/* v176: Mis autos */
+.my-dot{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:800;color:#ffd34d;background:rgba(255,200,40,.15);border:1px solid rgba(255,200,40,.5);padding:2px 9px;border-radius:10px;font-style:normal}
+.my-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.my-coins{font-size:22px;font-weight:900;font-style:italic;padding:3px 14px;border-radius:12px;background:rgba(255,200,40,.12);border:1px solid rgba(255,200,40,.45);color:#ffd34d}
+.my-claim{background:#ffd34d!important;color:#1a1300!important;border:0!important;font-weight:900}
+.my-day{font-size:13px;color:var(--muted)}
+.my-tabs{margin-bottom:10px}
+.my-msg{min-height:18px;margin:0 0 8px;font-size:14px;font-weight:700;color:var(--muted)}.my-msg.ok{color:#34c759}.my-msg.bad{color:#ff6b5e}
+.my-cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.my-car{border-radius:12px;overflow:hidden;background:rgba(255,255,255,.05);border:2px solid var(--rc);display:flex;flex-direction:column}
+.my-car.on{box-shadow:0 0 18px -4px var(--rc)}
+.my-car .phw{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#232836,#12151c)}
+.my-car .ph{position:absolute;inset:0;background:center/cover no-repeat}
+.my-car.lock .ph{filter:grayscale(1) brightness(.4)}
+.my-car .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;text-shadow:0 2px 8px #000}
+.my-car .rar{position:absolute;left:0;top:0;padding:2px 9px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;background:var(--rc);color:#0a0b0f;border-bottom-right-radius:9px}
+.my-car .usg{position:absolute;right:6px;bottom:6px;padding:1px 8px;border-radius:8px;font-size:11px;font-weight:900;background:#34c759;color:#04140a}
+.my-car>b{padding:6px 9px 2px;font-size:14px;line-height:1.15}
+.my-car .btn{margin:auto 8px 8px;height:34px;min-width:0;padding:0 8px}
+.my-car .btn.buy{color:#ffd34d}
+.my-car .btn.my-colb{margin-bottom:0;display:flex;gap:6px;align-items:center;justify-content:center}.my-colb i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.6)}
+.my-sw{display:flex;flex-wrap:wrap;gap:5px;padding:8px 8px 0}.my-sw button,.my-sw .pick{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.25);padding:0;cursor:pointer}
+.my-sw button.sel{border-color:#fff;box-shadow:0 0 0 2px var(--rc)}.my-sw button.orig{width:auto;border-radius:12px;padding:0 8px;font-size:11px;font-weight:800;background:rgba(255,255,255,.1);color:var(--text)}
+.my-sw .pick{display:flex;align-items:center;justify-content:center;position:relative;font-weight:900;color:var(--text);background:rgba(255,255,255,.08);overflow:hidden}.my-sw .pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.my-m{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);margin-bottom:8px}
+.my-m.done{opacity:.55}.my-m small{color:var(--muted);font-size:12px}.my-m .bar{grid-column:1/3;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.my-m .bar i{display:block;height:100%;background:#ffd34d}
+.my-sign{text-align:center;padding:14px 6px 4px}.my-sign-i{font-size:46px}.my-sign h3{margin:6px 0 8px;font-size:22px}.my-sign p{color:var(--muted);max-width:460px;margin:0 auto}
+.my-only{display:block;text-align:center;margin-top:14px;color:var(--muted);font-size:13px}
+.rcoin{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:8px;padding:7px 12px;border-radius:12px;background:rgba(255,200,40,.1);border:1px solid rgba(255,200,40,.4)}.rcoin b{color:#ffd34d;font-size:18px;font-style:italic}.rcoin span{color:var(--muted);font-size:13px}
+.rcoin.hidden{display:none}
+@media (max-height:540px){.my-coins{font-size:17px;padding:1px 10px}.my-top{margin-bottom:6px}.my-tabs{margin-bottom:6px}.my-cars{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
 .hu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
 .hu-stat{padding:10px 12px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line)}
 .hu-stat b{display:block;font-size:24px;font-weight:900;font-style:italic}.hu-stat span{color:var(--muted);font-size:12px}
@@ -666,7 +697,7 @@ body.mega #hud>:not(#touch):not(#msg):not(#mgHud){display:none!important}body.me
       </div>
       <button class="hm-ol" data-a="online"><b>Jugar online</b><small>Con amigos: creá una sala o entrá con un código</small></button>
       <button data-a="rank"><b>Ranking</b></button>
-      <button data-a="garage"><b>Garage</b></button>
+      <button data-a="garage"><b>Mis autos</b><span class="my-dot hidden" id="myDot">🎁 Reclamá</span></button>
       <button data-a="profile"><b>Perfil</b></button>
       <button data-a="ach"><b>Logros</b></button>
       <button data-a="cfg"><b>Configuración</b></button>
@@ -866,6 +897,7 @@ body.mega #hud>:not(#touch):not(#msg):not(#mgHud){display:none!important}body.me
     <p id="rSub"></p>
     <p class="rcar hidden" id="rCar"></p>
     <div class="rxp hidden" id="rXP"></div>
+    <div class="rcoin hidden" id="rCoin"></div>
     <table class="res" id="rTable"></table>
     <div class="btnrow" id="rBtns"></div>
   </div>
@@ -4136,7 +4168,7 @@ function dlDay(o){const d=dlNow();d.setUTCDate(d.getUTCDate()+(o||0));return d.g
 function dlNum(){return Math.floor(dlNow().getTime()/86400000);}
 // si cambio el dia con el juego abierto: se actualiza el boton y, si la ventana de desafios esta abierta, la ventana
 var DL_SEEN='';
-function dlTick(){const d=dlDay();if(d===DL_SEEN)return;const first=!DL_SEEN;DL_SEEN=d;if(first)return;dlChip();
+function dlTick(){const d=dlDay();if(d===DL_SEEN)return;const first=!DL_SEEN;DL_SEEN=d;if(first)return;dlChip();if(NET.sess)myLoad();
  if(!$('huPad').classList.contains('hidden')&&$('huPadT').textContent==='Desafíos del día')dailyOpen();}
 setInterval(dlTick,20000);
 function dlHash(n,s){let h=Math.imul(n,2654435761)^Math.imul(s+1,40503);h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return h>>>0;}
@@ -4179,7 +4211,7 @@ function dlResult(pos){const o=sess.daily;if(!o||o.kind!=='loco'||!player)return
  const s=dlLoad(),today=dlDay();
  if(s.last===today){el.textContent='✔ ¡Desafío cumplido otra vez! (la medalla de hoy ya la tenías) · Racha: '+s.streak+' 🔥';el.className='rcar ok';return;}
  s.streak=s.last===dlDay(-1)?s.streak+1:1;s.last=today;s.medals++;s.best=Math.max(s.best,s.streak);dlSave(s);
- el.textContent='🔥 ¡Desafío cumplido! Racha: '+s.streak+(s.streak===1?' día':' días')+' · Medallas: '+s.medals;el.className='rcar ok';dlChip();}
+ myEarn('daily',{},'Desafío del día');el.textContent='🔥 ¡Desafío cumplido! Racha: '+s.streak+(s.streak===1?' día':' días')+' · Medallas: '+s.medals;el.className='rcar ok';dlChip();}
 // lo que dice el boton del inicio
 function dlChip(){const e=$('hmDailyS');if(!e)return;const done=dlLoad().last===dlDay(),st=dlStreak();
  e.textContent=(done?'✔ Desafío de hoy cumplido':'Desafío loco, ruleta y auto escondido')+(st?' · racha '+st+' 🔥':'');}
@@ -5926,7 +5958,7 @@ function makeKcx(team,num,name){
  const mk=(geo,m,parent,sh)=>{const o=new THREE.Mesh(geo,m);o.castShadow=sh;o.receiveShadow=true;parent.add(o);return o;};
  const wheels=[],fronts=[];let swg=null;const geos=kcBuild();
  // la pintura con el color de la escuderia (un material por auto); lo demas se comparte
- const paint=KCM.map(m=>{if(!m.userData.pt)return m;const c=m.clone();c.color.set(team.c1).convertSRGBToLinear();return c;});
+ const paint=KCM.map(m=>{if(!m.userData.pt||team.orig)return m;const c=m.clone();c.color.set(team.c1).convertSRGBToLinear();return c;});
  for(const p of geos){const m=paint[p.m];
   if(!p.w){mk(p.geo,m,body,!m.transparent);continue;}
   if(p.w==='s'){swg=new THREE.Group();swg.position.set(...p.c0);body.add(swg);mk(p.geo,m,swg,false);continue;}
@@ -5955,7 +5987,7 @@ function makeSian(team,num,name){
  const root=new THREE.Group(),body=new THREE.Group();root.rotation.order='YXZ';root.add(body);
  const mk=(geo,m,parent,sh)=>{const o=new THREE.Mesh(geo,m);o.castShadow=sh;o.receiveShadow=true;parent.add(o);return o;};
  const wheels=[],fronts=[];let swg=null;const geos=snBuild();
- const paint=SNM.map(m=>{if(!m.userData.pt)return m;const c=m.clone();c.color.set(team.c1).convertSRGBToLinear();return c;});
+ const paint=SNM.map(m=>{if(!m.userData.pt||team.orig)return m;const c=m.clone();c.color.set(team.c1).convertSRGBToLinear();return c;});
  for(const p of geos){const m=paint[p.m];
   if(!p.w){mk(p.geo,m,body,!m.transparent);continue;}
   if(p.w==='s'){swg=new THREE.Group();swg.position.set(...p.c0);body.add(swg);mk(p.geo,m,swg,false);continue;}
@@ -5984,7 +6016,7 @@ function makeChiron(team,num,name){
  const root=new THREE.Group(),body=new THREE.Group();root.rotation.order='YXZ';root.add(body);
  const mk=(geo,m,parent,sh)=>{const o=new THREE.Mesh(geo,m);o.castShadow=sh;o.receiveShadow=true;parent.add(o);return o;};
  const wheels=[],fronts=[];let swg=null;const geos=bcBuild();
- const paint=BCM.map(m=>{if(!m.userData.pt)return m;const c=m.clone();c.color.set(team.c1).convertSRGBToLinear();return c;});
+ const paint=BCM.map(m=>{if(!m.userData.pt||team.orig)return m;const c=m.clone();c.color.set(team.c1).convertSRGBToLinear();return c;});
  for(const p of geos){const m=paint[p.m];
   if(!p.w){mk(p.geo,m,body,!m.transparent);continue;}
   if(p.w==='s'){swg=new THREE.Group();swg.position.set(...p.c0);body.add(swg);mk(p.geo,m,swg,false);continue;}
@@ -6011,7 +6043,7 @@ function updateMirrors(){const c=player;if(!c||!c.m.kit||!(camMode===1||camMode=
  renderer.shadowMap.autoUpdate=au;for(const mm of K.mirrors)mm.visible=true;}
 // el auto de cada uno: tu codigo (o el que te puso filcman) y los rivales online con el suyo
 function carName(c){return sess.online?c.driver:c.isPlayer?playerName():c.driver.split(" ").pop();}
-function carModel(c,nm){return (c.isPlayer&&CODE.hyper)||c.hyR?makeHypercar(c.isPlayer?myLook(c.team):c.team,c.num,nm):(c.isPlayer&&CODE.sc4)||c.scR?makeSuper(c.isPlayer?myLook(c.team):c.team,c.num,nm):(c.isPlayer&&CODE.sl)||c.slR?makeSL(c.isPlayer?myLook(c.team):c.team,c.num,nm):(c.isPlayer&&CODE.f6)||c.f6R?makeF6(c.isPlayer?myLook(c.team):c.team,c.num,nm):(c.isPlayer&&CODE.rr)||c.rrR?makeRollsL(c.isPlayer?myLook(c.team):c.team,c.num,nm):(c.isPlayer&&CODE.kc)||c.kcR?makeKcxL(c.isPlayer?myLook(c.team):c.team,c.num,nm):(c.isPlayer&&CODE.sn)||c.snR?makeSianL(c.isPlayer?myLook(c.team):c.team,c.num,nm):(c.isPlayer&&CODE.bc)||c.bcR?makeChironL(c.isPlayer?myLook(c.team):c.team,c.num,nm):(c.isPlayer&&CODE.pg)||c.pgR?makePaganiL(c.isPlayer?myLook(c.team):c.team,c.num,nm):(c.isPlayer&&CODE.ray)||c.rayR?makeRayoL(c.isPlayer?myLook(c.team):c.team,c.num,nm):(c.isPlayer&&CODE.mono2)||c.mono2R?makeMonoL(c.isPlayer?myLook(c.team):c.team,c.num,nm,true):(c.isPlayer&&CODE.mono)||c.monoR?makeMonoL(c.isPlayer?myLook(c.team):c.team,c.num,nm):(c.isPlayer&&CODE.sport)||c.gtR?makeSportsCar(c.isPlayer?myLook(c.team):c.team,c.num,nm):makeCar(c.isPlayer?myLook(c.team):c.team,c.num,nm,{hero:c.isPlayer});}
+function carModel(c,nm){return (c.isPlayer&&CODE.hyper)||c.hyR?makeHypercar(myTeam(c),c.num,nm):(c.isPlayer&&CODE.sc4)||c.scR?makeSuper(myTeam(c),c.num,nm):(c.isPlayer&&CODE.sl)||c.slR?makeSL(myTeam(c),c.num,nm):(c.isPlayer&&CODE.f6)||c.f6R?makeF6(myTeam(c),c.num,nm):(c.isPlayer&&CODE.rr)||c.rrR?makeRollsL(myTeam(c),c.num,nm):(c.isPlayer&&CODE.kc)||c.kcR?makeKcxL(myTeam(c),c.num,nm):(c.isPlayer&&CODE.sn)||c.snR?makeSianL(myTeam(c),c.num,nm):(c.isPlayer&&CODE.bc)||c.bcR?makeChironL(myTeam(c),c.num,nm):(c.isPlayer&&CODE.pg)||c.pgR?makePaganiL(myTeam(c),c.num,nm):(c.isPlayer&&CODE.ray)||c.rayR?makeRayoL(myTeam(c),c.num,nm):(c.isPlayer&&CODE.mono2)||c.mono2R?makeMonoL(myTeam(c),c.num,nm,true):(c.isPlayer&&CODE.mono)||c.monoR?makeMonoL(myTeam(c),c.num,nm):(c.isPlayer&&CODE.sport)||c.gtR?makeSportsCar(myTeam(c),c.num,nm):makeCar(c.isPlayer?myLook(c.team):c.team,c.num,nm,{hero:c.isPlayer});}
 // cambia el auto en el medio de la carrera (sigue en el mismo lugar, con las mismas gomas y el mismo daño)
 function swapCar(c){const old=c.m;if(!old||!carsGroup)return;const m=carModel(c,carName(c));m.root.visible=old.root.visible;carsGroup.add(m.root);
  carsGroup.remove(old.root);disposeObj(old.root);c.m=m;setCompound(c,old.ci);if(c.isPlayer)addCockpit(c);carDamageVisual(c);updateCarVisual(c,0);}
@@ -6876,7 +6908,7 @@ function recLapEnd(lt){const c=player;let s=null;if(REC.lap===c.lapsSeen-1&&REC.
 // TT.rec = tu récord guardado; TT.ref = la vuelta que corre el fantasma (tu récord, o el mundial)
 // v79: un fantasma que no arranca en la largada (Monaco antes de la v79 largaba en el Casino) no se muestra; el tiempo sigue valiendo
 function ghostOk(r){return !!(r&&r.s&&r.s.length>2&&Math.hypot(r.s[1]-track.P[0].x,r.s[2]-track.P[0].z)<80);}
-function ttStart(){const W=sess.world;TT.rec=ttLoad(curCirc,RAIN);TT.ref=W?W.rec:TT.rec;if(TT.ref&&!ghostOk(TT.ref))TT.ref=null;TT.laps=[];TT.newRec=false;TT.newWorld=false;TT.delta=null;if(TT.ref)ttMakeGhost();
+function ttStart(){const W=sess.world;TT.rec=ttLoad(curCirc,RAIN);TT.ref=W?W.rec:TT.rec;if(TT.ref&&!ghostOk(TT.ref))TT.ref=null;TT.laps=[];TT.newRec=false;TT.recUp=false;TT.newWorld=false;TT.delta=null;if(TT.ref)ttMakeGhost();
  if(player.cheat)setTimeout(()=>{if(state==='race')showMsg("Con el modo turbo los récords no se guardan",2200);},4600);}
 function ttMakeGhost(){const r=TT.ref,t0=TEAMS[r.ti],team=paintValid(r.paint)?paintTeam(t0,r.paint):t0,m=r.hy?makeHypercar(team,r.num,r.n):r.sc?makeSuper(team,r.num,r.n):r.sl?makeSL(team,r.num,r.n):r.f6?makeF6(team,r.num,r.n):r.rr?makeRollsL(team,r.num,r.n):r.kc?makeKcxL(team,r.num,r.n):r.sn?makeSianL(team,r.num,r.n):r.bc?makeChironL(team,r.num,r.n):r.pg?makePaganiL(team,r.num,r.n):r.ray?makeRayoL(team,r.num,r.n):r.mono2?makeMonoL(team,r.num,r.n,true):r.mono?makeMonoL(team,r.num,r.n):r.gt?makeSportsCar(team,r.num,r.n):makeCar(team,r.num,r.n);const mats=new Map();
  const sw=mt=>{if(!mats.has(mt)){const g=mt.clone();g.userData={};if(mt.onBeforeCompile){g.onBeforeCompile=mt.onBeforeCompile;g.customProgramCacheKey=()=>mt.customProgramCacheKey()+'_g';}g.transparent=true;g.opacity=0.38;g.depthWrite=false;mats.set(mt,g);}return mats.get(mt);};
@@ -6909,7 +6941,7 @@ function ttFrame(dt){const c=player;if(state!=='race'&&state!=='finished')return
  if(Math.abs(op-g.op)>0.01){g.op=op;for(const mt of g.mats)mt.opacity=op;}}
 function ttLap(lt,ok,gs){const c=player,W=sess.world,prev=TT.rec?TT.rec.t:Infinity,lap={t:lt,ok,rec:false,wr:false};let txt;
  const valid=ok&&!c.cheat&&!c.grass&&!!gs,o=valid?{v:1,t:Math.round(lt*1000)/1000,ti:sel.team,num:isInt(c.num,0,99)?c.num:0,n:playerName().slice(0,14),gt:!!c.m.gt,hy:!!c.m.hyper,sc:!!c.m.sc4,sl:!!c.m.sl,f6:!!c.m.f6,mono:!!c.m.mono,mono2:!!c.m.mono2,ray:!!c.m.ray,pg:!!c.m.pg,rr:!!c.m.rr,kc:!!c.m.kc,sn:!!c.m.sn,bc:!!c.m.bc,paint:PAINT.on?Object.assign({},PAINT):undefined,date:Date.now(),s:gs}:null;
- let saved=true;if(valid&&lt<prev){saved=ttSave(curCirc,RAIN,o);TT.rec=o;TT.newRec=true;lap.rec=true;if(isFinite(prev)){huUnlock('record');huAddXP(20);huSave();}}
+ let saved=true;if(valid&&lt<prev){saved=ttSave(curCirc,RAIN,o);TT.rec=o;TT.newRec=true;lap.rec=true;if(isFinite(prev)){TT.recUp=true;huUnlock('record');huAddXP(20);huSave();}}
  const nosave=saved?'':' (no se pudo guardar)';
  if(W){const ref=wrT();
   if(valid&&lt<ref){lap.wr=true;TT.newWorld=true;ttSetRef(Object.assign({},o,{n:NET.sess?NET.sess.u:o.n}));W.rec=TT.ref;W.topMs=Math.round(lt*1000);W.topU=TT.ref.n;
@@ -6929,7 +6961,7 @@ function ttHUD(dt){const c=player,dl=TT.delta,W=sess.world;
  let html=W?row('★','#ffd60a','MUN',fmt(wrT()),false)+row('','rgba(255,255,255,.6)','TU',TT.rec?fmt(TT.rec.t):'--',false):row('★','#ffd60a','REC',TT.rec?fmt(TT.rec.t):'--',false);
  TT.laps.map((l,i)=>[l,i]).reverse().slice(0,8).forEach(([l,i])=>{html+=row(i+1,l.wr?'#ffd60a':l.rec?'#34c759':l.ok?'rgba(255,255,255,.35)':'#ff3b30','V'+(i+1),l.ok?fmt(l.t):'Anulada',l.rec||l.wr);});
  $('tower').innerHTML=html;drawMap();}
-function ttResults(){const r=TT.rec,W=sess.world;$('rXP').classList.add('hidden');$('rCar').className='rcar hidden';// v99
+function ttResults(){const r=TT.rec,W=sess.world;$('rXP').classList.add('hidden');myRes('tt',0);if(TT.recUp&&myCanEarn())myEarn('rec',{},'Récord mejorado');$('rCar').className='rcar hidden';// v99
  $('rPos').textContent=TT.newWorld||TT.newRec?'★':W?'WR':'TT';
  $('rTitle').textContent=TT.newWorld?'¡Récord mundial!':TT.newRec?'¡Nuevo récord!':W?'Récord mundial':'Contra reloj';
  $('rSub').textContent=cdn(CIRCUITS[curCirc])+(RAIN?' · Lluvia':'')+' · '+TT.laps.length+(TT.laps.length===1?' vuelta':' vueltas')
@@ -6966,7 +6998,7 @@ function startRace(){if(maintBlocked()){maintShow();return;}/* v128 */$('verBar'
  // clima de esta sesion (en "Variable" se sortea cada vez: 40% de lluvia)
  // v99: seco, nublado, lluvia, tormenta o secandose (en Variable se sortea; online y record mundial siguen con lluvia si o no)
  if(sess.online)setWetFixed(sess.online.rain);else if(sess.world)setWetFixed(sess.world.rain);else decideWeather();applyWeather();dryHint=false;dryT=0;
- giftNext();buildRace();player.cheat=CODE.on;player.assist=CODE.assist;player.grass=CODE.grass;player.lento=CODE.vel==='lento';player.turboGift=CODE.vel==='turbo';careerCar(player);splitSetup();if(sess.type==='tt')ttStart();$("menu").classList.add("hidden");$('home').classList.add('hidden');hmFade(false);$("results").classList.add('hidden');$('pause').classList.add('hidden');$('hud').classList.remove('hidden');
+ myApply();giftNext();buildRace();player.cheat=CODE.on;player.assist=CODE.assist;player.grass=CODE.grass;player.lento=CODE.vel==='lento';player.turboGift=CODE.vel==='turbo';careerCar(player);splitSetup();if(sess.type==='tt')ttStart();$("menu").classList.add("hidden");$('home').classList.add('hidden');hmFade(false);$("results").classList.add('hidden');$('pause').classList.add('hidden');$('hud').classList.remove('hidden');
  finishShown=false;wrongT=0;towerT=0;$("hSes").textContent=(sess.online?"Online · "+ONL.code+" · ":"")+(sess.world?'Récord mundial':SNAME[sess.type])+(CH?(CH.career?' · Fecha '+(CH.round+1)+'/'+CH.cal.length:' · F'+(CH.round+1)):'')+(STORM?' · Tormenta':DRYING?' · Secándose':RAIN?' · Lluvia':CLOUDY?' · Nublado':'');
  [...$('lights').children].forEach(i=>i.classList.remove('on'));gantryLights.forEach(m=>m.emissiveIntensity=0);
  if(solo()){state='race';raceStart=simT;$('lights').classList.add('hidden');showMsg(SNAME[sess.type]+' · vuelta de salida',2400);}
@@ -7091,7 +7123,7 @@ function showResults(){
  let h='';res.forEach((r,i)=>{h+='<tr class="'+(r.isPlayer?'me':'')+'"><td class="p">'+(i+1)+'</td><td class="c"><i style="background:'+r.team.c1+'"></i></td><td>'+esc(r.driver)+'</td><td style="color:var(--muted)">'+r.team.name+'</td><td class="t">'+r.gap+'</td>'+(r.pts!=null?'<td class="t pts">'+(r.pts?'+'+r.pts:'')+'</td>':'')+'</tr>';});
  $('rTable').innerHTML=h;
  // v99: XP, logros y el objetivo del modo carrera (traidos del Hiperultra)
- huXPLine(huAfterSession(res,pos,ty));{const cl=careerCheck(res,pos);$('rCar').textContent=cl;$('rCar').className='rcar'+(cl?(cl[0]==='✔'?' ok':' bad'):' hidden');}if(sess.daily)dlResult(pos);if(SPLIT.p2)splitResult(res,pos);
+ huXPLine(huAfterSession(res,pos,ty));myRes(ty,pos);{const cl=careerCheck(res,pos);$('rCar').textContent=cl;$('rCar').className='rcar'+(cl?(cl[0]==='✔'?' ok':' bad'):' hidden');}if(sess.daily)dlResult(pos);if(SPLIT.p2)splitResult(res,pos);
  const B=[];
  if(!WK)B.push(['Revancha',startRace,1],['Menú',goMenu]);
  else{const last=WK.si>=WK.sessions.length-1;
@@ -7190,7 +7222,7 @@ function huTier(rep){let t=0;for(let k=0;k<HU_TIER.length;k++)if(rep>=HU_TIER[k]
 function huToast(icon,title,sub){const w=$('huToasts');if(!w)return;const d=document.createElement('div');d.className='hutoast';
  d.innerHTML='<i>'+icon+'</i><div><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></div>';w.appendChild(d);setTimeout(()=>d.classList.add('out'),4200);setTimeout(()=>d.remove(),4800);}
 function huAddXP(n){if(!(n>0))return;const a=huLvl(HU.xp).l;HU.xp+=Math.round(n);const b=huLvl(HU.xp).l;if(b>a){huToast('⬆️','¡Subiste al nivel '+b+'!','Seguí corriendo para ganar más XP');if(b>=10)huUnlock('lvl10');}huChip();}
-function huUnlock(id){if(HU.ach[id])return;const a=ACH.find(x=>x.id===id);if(!a)return;HU.ach[id]=Date.now();huToast(a.i,'Logro: '+a.n,a.d+(a.xp?' · +'+a.xp+' XP':''));if(a.xp)huAddXP(a.xp);huSave();}
+function huUnlock(id){if(HU.ach[id])return;const a=ACH.find(x=>x.id===id);if(!a)return;HU.ach[id]=Date.now();if(NET.sess)myEarn('ach',{ach:id},'Logro: '+a.n);huToast(a.i,'Logro: '+a.n,a.d+(a.xp?' · +'+a.xp+' XP':''));if(a.xp)huAddXP(a.xp);huSave();}
 // despues de cada sesion offline: estadisticas, XP y logros (con los codigos de trampa no se suma nada)
 function huAfterSession(res,pos,ty){if(sess.online||!player||player.cheat||player.grass)return 0;const st=HU.st;let xp=0;
  if(ty==='quali'){xp+=15;if(pos===1&&!sess.prac){st.poles++;xp+=40;huUnlock('pole');}}
@@ -7374,16 +7406,111 @@ function hmSetup(m){sel.mode=m;refreshMenu();$('home').classList.add('hidden');$
 function circShow(){const g=$('circGrid'),b=g.children[sel.circuit];if(!b||g.scrollWidth<=g.clientWidth+2)return;
  g.scrollLeft+=b.getBoundingClientRect().left-g.getBoundingClientRect().left-(g.clientWidth-b.offsetWidth)/2;}
 // garage: nombre y numero (van en el auto), escuderia y pintura
-function hmGarage(){
+function hmGarage(back){
  let h='<h3>Tu piloto</h3><div class="prow"><input class="inp" id="gaName" maxlength="14" placeholder="Tu nombre (vacío = el piloto de tu escudería)" autocomplete="off" spellcheck="false"><input class="inp" id="gaNum" type="number" min="1" max="99" placeholder="Nº"></div>';
  h+='<h3>Escudería</h3><div class="hm-teams">'+TEAMS.map((t,i)=>'<button data-t="'+i+'" class="'+(i===sel.team?'sel':'')+'"><i style="background:linear-gradient(135deg,'+t.c1+' 0 60%,'+t.c2+' 60%)"></i>'+esc(t.name)+'</button>').join('')+'</div>';
  h+='<p class="hint">'+(PAINT.on?'Estás usando tu propia pintura.':'Tu auto tiene los colores de la escudería.')+' La escudería también se elige antes de cada carrera.</p>';
- huPad('Garage',h,[['Pintar auto y casco',()=>{huPadClose();PE.from='home';peOpen();},1],['Listo',huPadClose]]);
+ huPad('Mi piloto',h,[['Pintar auto y casco',()=>{huPadClose();PE.from='home';peOpen();},1],back?['← Mis autos',()=>myOpen('autos')]:['Listo',huPadClose]]);
  const a=$('gaName'),b=$('gaNum'),inN=$('inName'),inNum=$('inNum');a.value=sel.name;b.value=sel.num||'';
  // se copia a los campos de siempre, que guardan y rearman el auto
  a.oninput=()=>{inN.value=a.value;inN.dispatchEvent(new Event('input'));huChip();};b.oninput=()=>{inNum.value=b.value;inNum.dispatchEvent(new Event('input'));huChip();};
  for(const el of [a,b])el.onkeydown=e=>{if(e.key==='Enter')el.blur();};
  for(const t of $('huPadB').querySelectorAll('.hm-teams button'))t.onclick=()=>{$('teamGrid').children[+t.dataset.t].click();peSync();huChip();for(const x of $('huPadB').querySelectorAll('.hm-teams button'))x.classList.toggle('sel',x===t);};}
+// ---- v176: Mis autos (usuario: "que diga mis autos ... autos bloqueados ... misiones o comprarlos ... monedas como los pavos ...
+// especial, legendarios, epicos, raro, comun"). Sin cuenta sale un cartel para entrar o crear una.
+// Monedas, autos, misiones y racha diaria estan en el servidor con la cuenta (gp.wallet: gp_garage, gp_earn, gp_buy, gp_mission,
+// gp_car_sel, gp_daily; SQL supabase/supabase mis autos.sql). Los precios y premios los decide el servidor; aca solo se muestran.
+// Los codigos y los regalos de filcman siguen dando un auto por una carrera; despues vuelve el tuyo. var (no const): acctSync puede
+// llamar a myAcct antes de que se lea esta parte.
+var MY_RAR=[['De serie','#8e8e93'],['Común','#b8bec9'],['Raro','#3aa0ff'],['Épico','#b25cff'],['Legendario','#f5b300'],['Especial','#20d3e6']];
+var MY_CARS=[['f1',0,0],['sport',1,800],['f6',1,800],['mono',1,800],['sl',2,2000],['sc4',2,2000],['mono2',2,2000],['hyper',3,4500],['rr',3,4500],['kc',3,4500],['pg',4,9000],['sn',4,9000],['bc',4,9000],['ray',5,12000]];
+var MY_MIS=[['r1','Corré tu primera carrera','races',1,200],['w1','Ganá una carrera','wins',1,300],['r10','Corré 10 carreras','races',10,500],['w5','Ganá 5 carreras','wins',5,800],['r25','Corré 25 carreras','races',25,1500],['c5','Ganá en 5 circuitos distintos','wc',5,1000]];
+var MY_KEY='gp3d_mi_auto';
+var MY={w:null,tab:'autos',want:0,buy:'',buyT:0,msg:'',msgC:'',busy:false};
+// color que manda otro jugador: '' = originales, '#rrggbb', undefined = version vieja (colores del equipo)
+function myColOk(c){return c===''?'':typeof c==='string'&&/^#[0-9a-f]{6}$/.test(c)?c:undefined;}
+var MY_SW=['#c8102e','#ff6a13','#ffd400','#2fbf4a','#0b6e4f','#19a8e0','#1d4fa8','#7b3fe4','#ff5fa2','#f4f4f2','#9aa0a8','#111214'];
+function myN(n){return Math.round(+n||0).toLocaleString('es-AR');}
+function mySelSave(k){if(NET.sess&&typeof k==='string')lsSet(MY_KEY,{u:NET.sess.u,k});}
+// el auto que elegiste (null = el F1)
+function myCar(){if(!NET.sess)return null;const o=lsGet(MY_KEY);if(!o||o.u!==NET.sess.u||typeof o.k!=='string'||o.k==='f1'||!Object.prototype.hasOwnProperty.call(GIFT,o.k))return null;
+ if(MY.w&&!MY.w.cars.includes(o.k))return null;return o.k;}
+// baja antes el modelo grande del auto elegido, asi en la largada ya esta
+function myPre(k){if(!k)return;if(BIG[k])bigLoad(k==='pg'&&sel.q===1?'pgf':k);if(k==='mono2'){bigLoad('mono');bigLoad('monop');}}
+async function myLoad(){if(!NET.sess){MY.w=null;myDot();return null;}const u=NET.sess.u,r=await rpc('gp_garage',{p_token:NET.sess.t});
+ if(!NET.sess||NET.sess.u!==u)return null;
+ if(r&&r.ok&&Array.isArray(r.cars)){MY.w=r;mySelSave(r.sel);myPre(myCar());if(r.nuevo){MY.msg='🎁 ¡Bienvenido a Mis autos! Te regalamos 🪙 500 para empezar.';MY.msgC='ok';}}
+ myDot();return r&&r.ok?MY.w:null;}
+function myDot(){const d=$('myDot');if(d)d.classList.toggle('hidden',!(NET.sess&&MY.w&&MY.w.canDaily));}
+function myAcct(){if(!NET.sess){MY.w=null;myDot();return;}myLoad();if(MY.want&&Date.now()-MY.want<300000){MY.want=0;myOpen('autos');}}
+function myIsOpen(){return !$('huPad').classList.contains('hidden')&&$('huPadT').textContent==='Mis autos';}
+function myOpen(tab){if(tab)MY.tab=tab;clearTimeout(MY.buyT);MY.buy='';
+ if(!NET.sess){huPad('Mis autos','<div class="my-sign"><div class="my-sign-i">🔒🏎️</div><h3>Necesitás una cuenta para tener tus autos</h3>'+
+   '<p>Con tu cuenta juntás monedas 🪙 corriendo, comprás autos comunes, raros, épicos, legendarios y especiales, y cumplís misiones. Todo queda guardado aunque juegues en otra compu o en el celu.</p></div>'+
+   '<a href="#" class="my-only" id="myOnlyP">Solo cambiar mi piloto y pintura</a>',
+   [['Entrar a mi cuenta / Crear cuenta',()=>{huPadClose();MY.want=Date.now();acOpen();},1],['Cerrar',huPadClose]]);
+  $('myOnlyP').onclick=e=>{e.preventDefault();hmGarage();};return;}
+ if(MY.tab==='pil'){hmGarage(true);return;}
+ if(MY.w)myRender();else huPad('Mis autos','<p class="hint">Cargando tus autos…</p>',[['Cerrar',huPadClose]]);
+ myLoad().then(w=>{if(!myIsOpen())return;if(w)myRender();else if(!MY.w)$('huPadB').innerHTML='<p class="hint">No pude cargar tus autos. Revisá internet y probá de nuevo.</p>';});}
+function myColRow(k){const cur=myColOf(k);return '<div class="my-sw"><button data-k="'+k+'" data-sw="" class="orig'+(cur?'':' sel')+'">Original</button>'+
+ MY_SW.map(c=>'<button data-k="'+k+'" data-sw="'+c+'" style="background:'+c+'" class="'+(cur===c?'sel':'')+'" aria-label="'+c+'"></button>').join('')+
+ '<label class="pick" title="Otro color">+<input type="color" data-pick="'+k+'" value="'+(cur||'#c8102e')+'"></label></div>';}
+function mySetCol(k,col){myDo('gp_car_color',{p_car:k,p_color:col||null},r=>{if(MY.w)MY.w.colors=r.colors||{};myMsg(col?'🎨 Listo: el '+GIFT[k]+' ahora es de ese color.':'🎨 El '+GIFT[k]+' vuelve a sus colores originales.','ok');},{auto:'Ese auto no es tuyo todavía',color:'Ese color no vale'},true);}
+function myMsg(t,c){MY.msg=t;MY.msgC=c||'';}
+function myRender(){const w=MY.w;if(!w)return;const sc=$('huPad').querySelector('.modal').scrollTop,keep=myIsOpen();
+ const ready=MY_MIS.some(([id,,f,n])=>!w.claimed.includes(id)&&(w[f]||0)>=n);
+ let h='<div class="my-top"><span class="my-coins">🪙 '+myN(w.coins)+'</span>';
+ h+=w.canDaily?'<button class="btn sm my-claim" id="myDaily">🎁 Reclamar 🪙 '+myN(w.nextDaily)+'</button><span class="my-day">'+(w.streak?'🔥 Racha de '+w.streak+(w.streak===1?' día':' días'):'Entrá todos los días: la racha da cada vez más')+'</span>'
+  :'<span class="my-day">🔥 Racha de '+w.streak+(w.streak===1?' día':' días')+' · Volvé mañana por 🪙 '+myN(w.nextDaily)+'</span>';
+ h+='</div><div class="seg my-tabs">'+[['autos','Autos'],['mis','Misiones'+(ready?' 🎁':'')],['pil','Mi piloto']].map(([k,t])=>'<button data-tb="'+k+'" class="'+(MY.tab===k?'sel':'')+'">'+t+'</button>').join('')+'</div>';
+ h+='<p class="my-msg'+(MY.msgC?' '+MY.msgC:'')+'">'+esc(MY.msg||'')+'</p>';
+ if(MY.tab==='mis'){h+=MY_MIS.map(([id,t,f,n,c])=>{const v=Math.min(n,w[f]||0),done=w.claimed.includes(id),ok=v>=n;
+   return '<div class="my-m'+(done?' done':'')+'"><div><b>'+esc(t)+'</b><br><small>'+v+' / '+n+'</small></div><span>'+(done?'✔ Cobrada':ok?'<button class="btn sm my-claim" data-ms="'+id+'">Cobrar 🪙 '+myN(c)+'</button>':'🪙 '+myN(c))+'</span><div class="bar"><i style="width:'+(v/n*100).toFixed(1)+'%"></i></div></div>';}).join('')+
+   '<p class="hint">Cuentan las carreras contra la compu y las online. Para "5 circuitos distintos" no cuentan los circuitos que dibujaste vos.</p>';}
+ else{const cur=myCar()||'f1';
+  h+='<div class="my-cars">'+MY_CARS.map(([k,r,p])=>{const own=k==='f1'||w.cars.includes(k),on=own&&k===cur,R=MY_RAR[r];
+   return '<div class="my-car'+(own?'':' lock')+(on?' on':'')+'" style="--rc:'+R[1]+'"><div class="phw"><div class="ph" style="background-image:url(datos/fotos/'+k+'-1.jpg)"></div><span class="rar">'+R[0]+'</span>'+(own?'':'<span class="lk">🔒</span>')+(on?'<span class="usg">✔ Usando</span>':'')+'</div><b>'+esc(GIFT[k])+'</b>'+
+    (own&&MY_PAINTABLE.includes(k)?'<button class="btn sm my-colb" data-col="'+k+'"><i style="background:'+(myColOf(k)||'conic-gradient(#e33,#fd0,#3c6,#39f,#a4f,#e33)')+'"></i>Color'+(myColOf(k)?'':': original')+'</button>':'')+(MY.colK===k?myColRow(k):'')+(on?'<button class="btn sm" disabled>Usando</button>':own?'<button class="btn sm" data-use="'+k+'">Usar</button>':'<button class="btn sm buy'+(MY.buy===k?' pri':'')+'" data-buy="'+k+'">'+(MY.buy===k?'¿Comprar? 🪙 '+myN(p):'🪙 '+myN(p))+'</button>')+'</div>';}).join('')+'</div>'+
+   '<p class="hint">El auto que usás va en todas tus carreras, también online. Un código o un auto que te regalan valen por una carrera y después vuelve el tuyo.</p>';}
+ huPad('Mis autos',h,[['Listo',huPadClose,1]]);if(keep)$('huPad').querySelector('.modal').scrollTop=sc;
+ const B=$('huPadB');
+ for(const b of B.querySelectorAll('[data-tb]'))b.onclick=()=>{myMsg('');myOpen(b.dataset.tb);};
+ const d=$('myDaily');if(d)d.onclick=()=>myDo('gp_daily',{},r=>{myMsg('🎁 +'+myN(r.got)+' monedas · día '+r.day+' de tu racha. ¡Volvé mañana por más!','ok');},{ya:'Ya reclamaste hoy. ¡Volvé mañana!'});
+ for(const b of B.querySelectorAll('[data-ms]'))b.onclick=()=>myDo('gp_mission',{p_id:b.dataset.ms},r=>{myMsg('✔ Misión cobrada: +'+myN(r.got)+' monedas','ok');},{ya:'Esa misión ya la cobraste',falta:'Todavía no la cumpliste'});
+ for(const b of B.querySelectorAll('[data-col]'))b.onclick=()=>{MY.colK=MY.colK===b.dataset.col?'':b.dataset.col;myMsg('');myRender();};
+ for(const b of B.querySelectorAll('[data-sw]'))b.onclick=()=>mySetCol(b.dataset.k,b.dataset.sw);
+ for(const i of B.querySelectorAll('input[data-pick]'))i.onchange=()=>mySetCol(i.dataset.pick,i.value.toLowerCase());
+ for(const b of B.querySelectorAll('[data-use]'))b.onclick=()=>{const k=b.dataset.use;myDo('gp_car_sel',{p_car:k},()=>{mySelSave(k);myPre(myCar());myMsg('Listo: vas a correr con el '+GIFT[k]+'.','ok');},{auto:'Ese auto no es tuyo todavía'},true);};
+ for(const b of B.querySelectorAll('[data-buy]'))b.onclick=()=>{const k=b.dataset.buy,p=(MY_CARS.find(c=>c[0]===k)||[])[2]||0;clearTimeout(MY.buyT);
+  if(MY.buy!==k){MY.buy='';if(MY.w.coins<p){myMsg('Te faltan 🪙 '+myN(p-MY.w.coins)+' para el '+GIFT[k]+'. Corré carreras, cumplí misiones o reclamá la racha diaria.','bad');myRender();return;}
+   MY.buy=k;myMsg('Tocá de nuevo para comprar el '+GIFT[k]+' por 🪙 '+myN(p)+'.');myRender();MY.buyT=setTimeout(()=>{MY.buy='';if(myIsOpen()){myMsg('');myRender();}},5000);return;}
+  MY.buy='';myDo('gp_buy',{p_car:k},()=>{mySelSave(k);myPre(k);myMsg('🎉 ¡El '+GIFT[k]+' ya es tuyo! Lo vas a usar en tus carreras.','ok');huToast('🏎️','¡Auto nuevo!',GIFT[k]);},{ya:'Ese auto ya es tuyo'});};}
+// llama al servidor desde la ventana; r = respuesta con todo (menos gp_car_sel: keepW)
+async function myDo(fn,args,ok,errs,keepW){if(MY.busy||!NET.sess)return;MY.busy=true;for(const b of $('huPadB').querySelectorAll('button'))b.disabled=true;
+ const u=NET.sess.u,r=await rpc(fn,Object.assign({p_token:NET.sess.t},args));MY.busy=false;if(!NET.sess||NET.sess.u!==u)return;
+ if(r&&r.ok){if(!keepW&&Array.isArray(r.cars))MY.w=Object.assign({},MY.w,r);ok(r);}
+ else if(r&&r.error==='plata')myMsg('Te faltan 🪙 '+myN(r.falta)+'. Corré carreras, cumplí misiones o reclamá la racha diaria.','bad');
+ else if(r&&r.error==='sesion')myMsg('Tu sesión venció: salí y volvé a entrar a tu cuenta.','bad');
+ else myMsg((r&&errs&&errs[r.error])||'No se pudo: revisá internet y probá de nuevo.','bad');
+ myDot();if(myIsOpen())myRender();if(!(r&&r.ok))myLoad().then(()=>{if(myIsOpen())myRender();});}
+// en cada largada: tu auto, si no pusiste un codigo y no es un desafio del dia o el tutorial (que traen su auto)
+function myApply(){if(sess.daily||TUT.on)return;const k=myCar();if(!k)return;
+ if(['sport','hyper','sc4','sl','f6','mono','mono2','ray','pg','rr','kc','sn','bc'].some(x=>CODE[x]))return;
+ setCode(k,true);if(sess.online&&NET.sess)rtSend('auto',{u:NET.sess.u,k,col:myColOf(k)});}
+// monedas: el juego dice que paso y el servidor decide cuanto da (sin monedas con 1312, turbo, mas lento, pasto o en el tutorial)
+function myCanEarn(){return !!NET.sess&&!!player&&!player.cheat&&!player.grass&&!player.lento&&!TUT.on;}
+function myRes(ty,pos){const el=$('rCoin');el.classList.add('hidden');el.dataset.g='0';el.dataset.w='';
+ if(ty==='tt'||ty==='online'||!myCanEarn()||player.dnf)return;
+ if(ty==='quali')myEarn('quali',{},'Clasificación');
+ else if(ty==='race'||ty==='sprint'){const c=CIRCUITS[curCirc];myEarn('race',{pos,laps:sess.laps,circ:c.custom?null:c.name},(sess.elim?'Eliminación ':'Carrera ')+pos+'º');}}
+async function myEarn(kind,o,why){if(!NET.sess)return;const u=NET.sess.u;o=o||{};
+ const r=await rpc('gp_earn',{p_token:NET.sess.t,p_kind:kind,p_pos:o.pos==null?null:o.pos,p_laps:o.laps==null?null:o.laps,p_circ:o.circ==null?null:o.circ,p_ach:o.ach==null?null:o.ach});
+ if(!r||!r.ok||!NET.sess||NET.sess.u!==u)return;if(MY.w)MY.w.coins=r.coins;if(!(r.got>0))return;
+ const el=document.querySelector('#huPad:not(.hidden) .my-cl')||($('results').classList.contains('hidden')?null:$('rCoin'));
+ if(!el){huToast('🪙','+'+myN(r.got)+' monedas',why+' · Tenés '+myN(r.coins));return;}
+ const g=(+el.dataset.g||0)+r.got,ws=(el.dataset.w?el.dataset.w+' · ':'')+why;el.dataset.g=g;el.dataset.w=ws;
+ el.innerHTML='<b>+'+myN(g)+' 🪙</b><span>'+esc(ws)+' · Tenés 🪙 '+myN(r.coins)+'</span>';el.classList.remove('hidden');}
 // configuracion: graficos, sonido, musica del menu y como se maneja
 let hmMus=(()=>{try{return localStorage.getItem('gp3d_musica')!=='0';}catch(e){return true;}})();
 // v134: Licencias (en Configuracion): de quien es cada cosa que no hicimos nosotros y con que licencia (las CC BY piden nombrar al autor)
@@ -7454,7 +7581,7 @@ function hmMenuCam(dt){MCAM.t+=dt;hmFade(MCAM.t>MCAM.dur-0.45);if(MCAM.t>MCAM.du
 function hmInit(){
  for(const b of $('hmNav').querySelectorAll(':scope>button'))b.onclick=()=>{initAudio();if(actx&&actx.state==='suspended')actx.resume();const a=b.dataset.a;
   if(a==='play')hmPlay($('hmPlay').classList.contains('hidden'));
-  else if(a==='online')olOpen();else if(a==='rank')$('rankBtn').click();else if(a==='garage')hmGarage();else if(a==='profile')huProfile();else if(a==='ach')huAch();else if(a==='cfg')hmConfig();};
+  else if(a==='online')olOpen();else if(a==='rank')$('rankBtn').click();else if(a==='garage')myOpen('autos');else if(a==='profile')huProfile();else if(a==='ach')huAch();else if(a==='cfg')hmConfig();};
  for(const b of $('hmPlay').querySelectorAll('button[data-m]'))b.onclick=()=>{initAudio();if(actx&&actx.state==='suspended')actx.resume();hmSetup(+b.dataset.m);};
  $('hmDaily').onclick=()=>{initAudio();if(actx&&actx.state==='suspended')actx.resume();dailyOpen();};
  $('hmMega').onclick=()=>{initAudio();if(actx&&actx.state==='suspended')actx.resume();mgModeOpen();};// v167, v170: primero se elige el modo
@@ -7821,8 +7948,8 @@ function mrResult(){MR.shown=true;const r=MR.me,o=mrOrder(),pos=o.indexOf(r)+1,r
  if(rec){MR.best=r.finT;try{const o=JSON.parse(localStorage.getItem('gp3d_megarrampa')||'{}');o[MR.mode==='obst'?'bestO':'best']=r.finT;localStorage.setItem('gp3d_megarrampa',JSON.stringify(o));}catch(e){}}
  let h='<div class="mg-big">'+(r.fin?pos+'º':'—')+'</div>'+(rec?'<p class="mg-rec">🏆 ¡Tu mejor tiempo!</p>':'')+'<table class="mg-tab">';
  o.forEach((c,i)=>{h+='<tr'+(c.isMe?' class="me"':'')+'><td>'+(i+1)+'</td><td><i style="background:'+c.team.c1+'"></i>'+esc(c.name)+'</td><td>'+(c.fin?mrTime(c.finT):'No llegó')+'</td></tr>';});
- h+='</table><p class="hint mg-c">Tu mejor tiempo: '+(MR.best?mrTime(MR.best):'—')+'</p>';
- huPad('Megarrampa · '+(MR.mode==='obst'?'Con obstáculos':'Normal'),h,[['Otra vez',megaReset,1],['Menú',megaExit]]);}
+ h+='</table><p class="rcoin my-cl hidden"></p><p class="hint mg-c">Tu mejor tiempo: '+(MR.best?mrTime(MR.best):'—')+'</p>';
+ huPad('Megarrampa · '+(MR.mode==='obst'?'Con obstáculos':'Normal'),h,[['Otra vez',megaReset,1],['Menú',megaExit]]);if(NET.sess&&r.fin)myEarn('mega',{pos},'Megarrampa '+pos+'º');}
 // v170 (usuario: "modos como el de DaniRep, con obstaculos, y camara de 1era persona")
 // --- modos: al entrar se elige Normal o Con obstaculos (cada uno con su mejor tiempo) ---
 function mgModeOpen(){let h='<p>Elegí cómo querés correr:</p><div class="mg-modes">'+
@@ -7988,6 +8115,14 @@ function paintSave(){try{localStorage.setItem('gp3d_pintura',JSON.stringify(PAIN
 function paintTeam(base,p){const key=[p.c1,p.c2,p.ui,p.txt,p.pat,p.spon,p.h1,p.h2,p.hp].join('|');
  return Object.assign({},base,{base,name:base.name+'~'+sign(key),c1:p.c1,c2:p.c2,ui:p.ui,txt:p.txt,sponsor:p.spon.trim()||base.sponsor,pat:p.pat,helm:[p.h1,p.h2,p.hp]});}
 function myLook(team){return PAINT.on?paintTeam(team,PAINT):team;}
+// v176: tu auto especial sale con sus colores originales o con el color que elegiste en Mis autos (online los demas lo ven igual: c.colR).
+// Rivales y autos de otros jugadores sin color (versiones viejas) siguen como antes, con los colores de su equipo.
+var MY_PAINTABLE=['sport','f6','sl','sc4','hyper','kc','sn','bc'];
+function myActive(){return ['sport','hyper','sc4','sl','f6','mono','mono2','ray','pg','rr','kc','sn','bc'].find(k=>CODE[k])||null;}
+function myColOf(k){const c=MY.w&&MY.w.colors&&MY.w.colors[k];return typeof c==='string'&&/^#[0-9a-f]{6}$/.test(c)?c:'';}
+function myTeam(c){const col=c.isPlayer?myColOf(myActive()):c.colR;
+ if(col===undefined||col===null)return c.isPlayer?myLook(c.team):c.team;
+ return col?Object.assign({},c.team,{base:c.team,c1:col,c2:'#e8e8e8',ui:'#e8e8e8',helm:[col,'#e8e8e8',0]}):Object.assign({},c.team,{orig:true});}
 // editor: panel al costado (abajo en el celu) y la camara gira alrededor de tu auto
 const PE={open:false,t:0,drag:null};
 function peSync(){for(const b of $('ppOn').children)b.classList.toggle('sel',(b.dataset.v==='1')===PAINT.on);
@@ -8081,7 +8216,7 @@ async function rpc(fn,args){const ctl=new AbortController(),t=setTimeout(()=>ctl
   if(!r.ok)return {error:'red'};const j=await r.json();return j&&typeof j==='object'?j:{error:'red'};}
  catch(e){return {error:'red'};}finally{clearTimeout(t);}}
 function netSave(){try{if(NET.sess)localStorage.setItem('gp3d_cuenta',JSON.stringify(NET.sess));else localStorage.removeItem('gp3d_cuenta');}catch(e){}}
-function acctSync(){acctSync0();if(typeof maintCheck==='function')maintCheck();if(typeof invWant==='function')invWant();}
+function acctSync(){acctSync0();myAcct();if(typeof maintCheck==='function')maintCheck();if(typeof invWant==='function')invWant();}
 function acctSync0(){const s=NET.sess;$('acctTxt').textContent=s?'Conectado como '+s.u+' · tus mejores vueltas van al ranking online':'Sin cuenta: tus vueltas no van al ranking online';
  $('acctBtn').textContent=s?'Salir de mi cuenta':'Entrar a mi cuenta';
  // visitas: que el servidor sepa con que cuenta se esta jugando; a filcman se le muestra el ojo
@@ -8204,7 +8339,7 @@ function reqShow(P){const box=$('reqBox'),key=P.map(p=>p.u+'@'+p.t).join('|');
 function visLoop(){clearTimeout(VIS.t);timEnsure();dlTick();if(!document.hidden)visPing();if(!document.hidden){maintCheck();reqCheck();if(Date.now()-VER.t>60000){VER.t=Date.now();verCheck();}else verShow();}VIS.t=setTimeout(visLoop,15000);}
 // v134: aviso de version nueva: en el sitio esta version.json con el numero de la ultima ({"v":134}); si es mas nueva que este juego aparece
 // un cartelito abajo (solo en la pantalla de inicio sin ventanas abiertas, nunca en carrera). Actualizar recarga con ?v=N para que no use la copia guardada.
-const GAME_V=175;var VER={n:0,hide:0,t:-1e9};
+const GAME_V=176;var VER={n:0,hide:0,t:-1e9};
 async function verCheck(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&Number.isInteger(j.v)&&j.v>GAME_V)VER.n=j.v;}}catch(e){}verShow();}
 function verShow(){$('verBar').classList.toggle('hidden',!(VER.n>GAME_V&&VER.n!==VER.hide&&state==='menu'&&!$('home').classList.contains('hidden')&&!document.querySelector('.modalwrap:not(.hidden)')));}
 $('verYes').onclick=()=>{location.href=location.pathname+'?v='+VER.n;};
@@ -8523,7 +8658,7 @@ const isNum=v=>typeof v==='number'&&isFinite(v);
 function olMsg(t,cls){const m=$('olMsg');m.textContent=t||'';m.className='padmsg'+(cls?' '+cls:'');}
 function olView(v){if(v==='home')setTimeout(vipCheck,0);$('olNoAcc').classList.toggle('hidden',v!=='noacc');$('olHome').classList.toggle('hidden',v!=='home');$('olLobby').classList.toggle('hidden',v!=='lobby');
  $('olClose').textContent=v==='lobby'?'Salir de la sala':'Cerrar';}
-function myInfo(){return {d:[...P2P.peers.keys()].filter(p2pOk),u:NET.sess.u,ti:sel.team,num:playerNum(),gt:!!(CODE.sport||CODE.hyper||CODE.sc4||CODE.sl||CODE.f6||CODE.mono||CODE.mono2||CODE.ray||CODE.pg||CODE.rr||CODE.kc||CODE.sn||CODE.bc),hy:!!CODE.hyper,sc:!!CODE.sc4,sl:!!CODE.sl,f6:!!CODE.f6,mono:!!CODE.mono,mono2:!!CODE.mono2,ray:!!CODE.ray,pg:!!CODE.pg,rr:!!CODE.rr,host:ONL.host,cfg:ONL.host?ONL.cfg:undefined};}
+function myInfo(){return {d:[...P2P.peers.keys()].filter(p2pOk),u:NET.sess.u,ti:sel.team,num:playerNum(),gt:!!(CODE.sport||CODE.hyper||CODE.sc4||CODE.sl||CODE.f6||CODE.mono||CODE.mono2||CODE.ray||CODE.pg||CODE.rr||CODE.kc||CODE.sn||CODE.bc),hy:!!CODE.hyper,sc:!!CODE.sc4,sl:!!CODE.sl,f6:!!CODE.f6,mono:!!CODE.mono,mono2:!!CODE.mono2,ray:!!CODE.ray,pg:!!CODE.pg,rr:!!CODE.rr,kc:!!CODE.kc,sn:!!CODE.sn,bc:!!CODE.bc,col:myActive()?myColOf(myActive()):undefined,host:ONL.host,cfg:ONL.host?ONL.cfg:undefined};}
 async function olOpen(){$('onlinePad').classList.remove('hidden');olMsg('');
  if(ONL.code){olView('lobby');olRender();return;}
  if(!NET.sess){olView('noacc');return;}
@@ -8593,7 +8728,7 @@ function olOnMsg(ev,p,direct){if((ev==="p"||ev==="z")&&!direct)return;
  if(!p||typeof p!=='object')return;
  if(ev==='hola'){if(!OK_NAME.test(p.u)||!NET.sess||p.u===NET.sess.u)return;if(!ONL.players.has(p.u)&&ONL.players.size>=8)return;
   const isNew=!ONL.players.has(p.u),ti=Number.isInteger(p.ti)&&p.ti>=0&&p.ti<TEAMS.length?p.ti:0;
-  ONL.players.set(p.u,{u:p.u,ti,seen:isNew?performance.now():ONL.players.get(p.u).seen,num:Number.isInteger(p.num)&&p.num>=0&&p.num<=99?p.num:1,gt:p.gt===true,hy:p.hy===true,sc:p.sc===true,sl:p.sl===true,f6:p.f6===true,mono:p.mono===true,mono2:p.mono2===true,ray:p.ray===true,pg:p.pg===true,rr:p.rr===true,kc:p.kc===true,sn:p.sn===true,bc:p.bc===true,d:Array.isArray(p.d)?p.d.filter(u=>typeof u==='string'&&OK_NAME.test(u)).slice(0,8):[],host:p.host===true,last:performance.now()});
+  ONL.players.set(p.u,{u:p.u,ti,seen:isNew?performance.now():ONL.players.get(p.u).seen,num:Number.isInteger(p.num)&&p.num>=0&&p.num<=99?p.num:1,gt:p.gt===true,hy:p.hy===true,sc:p.sc===true,sl:p.sl===true,f6:p.f6===true,mono:p.mono===true,mono2:p.mono2===true,ray:p.ray===true,pg:p.pg===true,rr:p.rr===true,kc:p.kc===true,sn:p.sn===true,bc:p.bc===true,col:myColOk(p.col),d:Array.isArray(p.d)?p.d.filter(u=>typeof u==='string'&&OK_NAME.test(u)).slice(0,8):[],host:p.host===true,last:performance.now()});
   // v103: solo se le cree al lider de ahora (el que lo era antes puede seguir diciendo que es lider unos segundos);
   // filcman, al quedarse con la sala, sigue con el circuito, vueltas y clima que habia elegido el anterior
   const okCfg=c=>c&&typeof c==='object'&&Number.isInteger(c.ci)&&c.ci>=0&&c.ci<CIRCUITS.length&&[3,5,8].includes(c.laps)&&(c.rain===0||c.rain===1);
@@ -8624,15 +8759,15 @@ function olOnMsg(ev,p,direct){if((ev==="p"||ev==="z")&&!direct)return;
  if(ev==='z'){if(!ONL.inRace||p.u!=='filcman'||!NET.sess||NET.sess.u==='filcman'||!isNum(p.g)||!player||player.finished)return;
   if(player.prog>p.g+0.5)player.slowT=performance.now()+700;return;}
  // a alguien de la carrera le cambiaron el auto (se lo puso filcman): se cambia tambien en tu pantalla
- if(ev==='auto'){if(!OK_NAME.test(p.u)||!Object.prototype.hasOwnProperty.call(GIFT,p.k))return;const pl=ONL.players.get(p.u);if(pl){pl.gt=p.k!=='f1';pl.hy=p.k==='hyper';pl.sc=p.k==='sc4';pl.sl=p.k==='sl';pl.f6=p.k==='f6';pl.mono=p.k==='mono';pl.mono2=p.k==='mono2';pl.ray=p.k==='ray';pl.pg=p.k==='pg';pl.rr=p.k==='rr';}
-  const c=cars.find(o=>o.remote&&o.driver===p.u);if(c&&ONL.inRace){remoteFlags(c,p.k);swapCar(c);
+ if(ev==='auto'){if(!OK_NAME.test(p.u)||!Object.prototype.hasOwnProperty.call(GIFT,p.k))return;const pl=ONL.players.get(p.u);if(pl){pl.gt=p.k!=='f1';pl.hy=p.k==='hyper';pl.sc=p.k==='sc4';pl.sl=p.k==='sl';pl.f6=p.k==='f6';pl.mono=p.k==='mono';pl.mono2=p.k==='mono2';pl.ray=p.k==='ray';pl.pg=p.k==='pg';pl.rr=p.k==='rr';pl.kc=p.k==='kc';pl.sn=p.k==='sn';pl.bc=p.k==='bc';pl.col=myColOk(p.col);}
+  const c=cars.find(o=>o.remote&&o.driver===p.u);if(c&&ONL.inRace){remoteFlags(c,p.k);c.colR=myColOk(p.col);swapCar(c);
    if(okDe(p.de))showMsg('✦ '+okDe(p.de)+' le puso el '+GIFT[p.k]+' a '+p.u+' ✦',2600);}return;}
  if(ev==='fin'){const c=cars.find(o=>o.remote&&o.driver===p.u);if(!c||!isNum(p.t)||p.t<10||p.t>7200)return;c.finished=true;c.finishTime=p.t;if(isNum(p.best)&&p.best>0)c.best=p.best;
   if(finishShown&&ONL.inRace)olResults();return;}}
 // grilla online: solo los jugadores de la sala, en el orden sorteado (vos con tu escuderia, los demas con la suya)
 function olRoster(){const me=NET.sess?NET.sess.u:"";return sess.online.order.map((u,i)=>{const code=u.slice(0,3).toUpperCase();
  if(u===me)return {id:"ME",ti:sel.team,driver:u,num:playerNum(),isPlayer:true,team:TEAMS[sel.team],code};
- const p=ONL.players.get(u)||{ti:0,num:1,gt:false};return {id:"R"+i,ti:p.ti,driver:u,num:p.num,remote:true,gtR:!!p.gt,hyR:!!p.hy,scR:!!p.sc,slR:!!p.sl,f6R:!!p.f6,monoR:!!p.mono,mono2R:!!p.mono2,rayR:!!p.ray,pgR:!!p.pg,rrR:!!p.rr,kcR:!!p.kc,snR:!!p.sn,bcR:!!p.bc,team:TEAMS[p.ti],code};});}
+ const p=ONL.players.get(u)||{ti:0,num:1,gt:false};return {id:"R"+i,ti:p.ti,driver:u,num:p.num,remote:true,gtR:!!p.gt,hyR:!!p.hy,scR:!!p.sc,slR:!!p.sl,f6R:!!p.f6,monoR:!!p.mono,mono2R:!!p.mono2,rayR:!!p.ray,pgR:!!p.pg,rrR:!!p.rr,colR:p.col,kcR:!!p.kc,snR:!!p.sn,bcR:!!p.bc,team:TEAMS[p.ti],code};});}
 // largada: todos arrancan el semaforo al mismo tiempo (3,5 s despues de que el anfitrion toca Largar)
 function olGo(g){const t0=performance.now();ONL.inRace=true;ONL.finSent=false;ONL.lostT=0;for(const q of P2P.peers.values())q.heard=t0;$('onlinePad').classList.add('hidden');olMsg('');
  sess={type:'race',laps:g.laps,grid:null,online:{race:g.race,order:g.order.slice(),rain:!!g.rain}};
@@ -8670,7 +8805,7 @@ function olResults(){const fin=cars.filter(c=>c.finished).sort((a,b)=>a.finishTi
  $('rTitle').textContent=pos===1?'¡Ganaste la carrera online!':pos<=3?'Al podio':'Bandera a cuadros';
  $('rSub').textContent=cdn(CIRCUITS[curCirc])+' · '+sess.laps+' vueltas · Online, sala '+(ONL.code||'')+' · Tu mejor vuelta: '+fmt(player.best);
  $('rTable').innerHTML=L.map((c,i)=>'<tr class="'+(c.isPlayer?'me':'')+'"><td class="p">'+(i+1)+'</td><td class="c"><i style="background:'+c.team.c1+'"></i></td><td>'+esc(c.driver)+'</td><td style="color:var(--muted)">'+c.team.name+'</td><td class="t">'+(c.finished?(c===fin[0]?fmt(c.finishTime):'+'+(c.finishTime-fin[0].finishTime).toFixed(3)):c.gone?'Se fue':'En pista')+'</td></tr>').join('');
- huXPLine(player.finished?huAfterOnline(pos):0);$('rCar').className='rcar hidden';// v99: XP online
+ huXPLine(player.finished?huAfterOnline(pos):0);myRes('online',0);if(player.finished&&myCanEarn())myEarn('online',{pos,circ:CIRCUITS[curCirc].custom?null:CIRCUITS[curCirc].name},'Online P'+pos);$('rCar').className='rcar hidden';// v99: XP online
  setBtns([['Volver a la sala',olBackToRoom,1]].concat(rplCan()?[['Repetición',rplStart]]:[],[['Salir',()=>{olLeave();goMenu();}]]));$('results').classList.remove('hidden');}
 function olBackToRoom(){const msg=ONL.closedMsg;ONL.inRace=false;goMenu();
  if(msg){olLeave();$('onlinePad').classList.remove('hidden');olView(NET.sess?'home':'noacc');olMsg(msg,'bad');return;}
