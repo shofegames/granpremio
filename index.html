@@ -3999,7 +3999,141 @@ const uiMatCache={};function uiMat(c){return uiMatCache[c]||(uiMatCache[c]=sm(ne
 function aiHelm(team,driver){let h=0;for(const ch of String(driver||''))h=(h*31+ch.charCodeAt(0))>>>0;return [h%2?team.c2:team.c1,h%2?team.c1:team.ui,h%6];}
 const _sv=new V3(),_sw=new V3(),_sm=new THREE.Matrix4(),_ax=new V3(),_ay=new V3(),_az=new V3();
 // el F1: en calidad Alta el de la v42 (mas liviano), en Ultra el nuevo (el de Gran Premio Ultra)
-function makeCar(team,num,name,opt){return sel.q===1?makeCarUltra(team,num,name,opt):makeCarV42(team,num,name);}
+/* ---------------- v177: el F1 nuevo (el auto de todos) ----------------
+ Modelo "F1 2025 McLaren MCL39" de shunqi en Sketchfab (CC BY 4.0, hecho por el autor desde cero en Blender):
+ https://sketchfab.com/3d-models/f1-2025-mclaren-mcl39-c6194270002b401bb25be7e35ab56e34 . Achicado con Blender de 1,09 millones a 44 mil
+ triangulos (autos/herramientas/f1n.py + f1n.js), sin las texturas (tenian las marcas): datos/f1n-1.json (0,9 MB, se baja al abrir el juego).
+ La pintura se hornea en el juego para cada escuderia: cada pixel del atlas toma el color del punto 3D del auto que le toca (F1N_LIV, mismos
+ diseños que LIV3), asi no hay logos ni costuras. Las gomas llevan la franja del compuesto. Mientras el archivo no llega se usa el auto de antes. */
+let F1N_D=null,F1NG=null;const F1NBK={},F1NM={};
+function f1nDec(p){const g=new THREE.BufferGeometry(),P=pgArr(p.v,Int16Array),N=pgArr(p.n,Int8Array),pos=new Float32Array(P.length),nor=new Float32Array(N.length);
+ for(let i=0;i<P.length;i++)pos[i]=P[i]/p.s;for(let i=0;i<N.length;i++)nor[i]=N[i]/127;g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));
+ if(p.u){const U=pgArr(p.u,Uint16Array),uv=new Float32Array(U.length);for(let i=0;i<U.length;i++)uv[i]=U[i]/65535;g.setAttribute('uv',new THREE.BufferAttribute(uv,2));}
+ g.setIndex(new THREE.BufferAttribute(pgArr(p.i,Uint16Array),1));g.computeBoundingSphere();g.userData.shared=true;
+ return {g:p.g,k:p.k,c0:p.c0,geo:g,cl:p.cl?pgArr(p.cl,Uint8Array):null};}
+function f1nBuild(){if(F1NG)return F1NG;F1NG={hi:F1N_D.parts.map(f1nDec),lo:F1N_D.lo.map(f1nDec)};return F1NG;}
+// q: cl pieza (0 carroceria, 1 apoyacabeza, 2 halo, 3 espejos, 4 tomas de los frenos, 5 ala de adelante, 6 alerón, 7 tapas de las ruedas),
+// x,y,z en el auto (z: trompa +2,75, eje de adelante 1,67, casco 0,1, airbox -0,3, eje de atras -1,9, cola -2,6; y: piso 0,08, ponton 0,6, airbox 1,04),
+// ny cuanto mira para arriba, r distancia al eje de la rueda (tapas). Diseños de los autos 2026 (fotos comparacion/v123), con bordes por posicion.
+const F1N_LIV={
+ // SF-26: rojo; blanco arriba desde el cockpit hacia atras (tapa del motor y techo de los pontones)
+ ferari(q,t){return q.z<0.15&&q.y>0.69+0.1*q.z&&q.y>0.5?'#f4f4f2':t.c1;},
+ // MCL40: papaya; negro abajo y en la parte de atras de los pontones (diagonal), airbox negro
+ maclaren(q,t){const k='#141414';if(q.y>0.98)return k;if(q.y<0.34)return k;if(Math.abs(q.x)>0.3&&q.z<0.9&&q.y<0.62&&q.y<0.36+0.22*clamp((0.6-q.z)/1.8,0,1)+0.0)return k;return t.c1;},
+ // W17: negro; trompa plateada por arriba, filete turquesa por el costado del ponton
+ mercedez(q,t){const sil='#aab1b8';if(q.z>1.2&&q.y>0.43)return sil;if(Math.abs(q.x)>0.3&&q.y>0.45&&q.y<0.49&&q.z<1.0&&q.z>-1.7)return t.c2;return t.c1;},
+ // RB22: azul; punta de la trompa amarilla, rojo arriba de la tapa del motor, airbox amarillo
+ redbul(q,t){if(q.z>2.42)return '#ffcc00';if(q.y>0.98)return '#ffcc00';if(Math.abs(q.x)<0.34&&q.z<-0.45&&q.z>-2.1&&q.y>0.62+0.05*(q.z+0.45))return t.c2;return t.c1;},
+ // AMR26: verde, mas oscuro abajo, linea lima por el costado
+ asthon(q,t){if(q.y<0.36)return '#024a42';if(q.y>0.398&&q.y<0.428&&q.z<1.9)return t.c2;return t.c1;},
+ // A526: rosa abajo y en los costados, azul arriba
+ alpin(q,t){return q.y>0.6||(q.ny>0.55&&q.y>0.4)?t.c1:t.c2;},
+ // FW48: azul arriba, azul muy oscuro abajo y una franja blanca en el ponton
+ wiliams(q,t){if(q.y<0.38)return t.c2;if(Math.abs(q.x)>0.3&&q.y>0.415&&q.y<0.45&&q.z<0.9&&q.z>-1.5)return '#ffffff';return t.c1;},
+ // VCARB 03: blanco; azul abajo y atras, filete rojo
+ racingbuls(q,t){if(q.y<0.45&&q.z<0.7)return q.y>0.43?'#e10600':t.c2;if(q.z<-1.4&&q.y<0.62)return t.c2;return t.c1;}
+};
+function f1nCol(team){const lv=!team.pat&&F1N_LIV[teamOf(team).liv],dk='#151619',dk2='#1d1f23';
+ const base=q=>{if(lv)return lv(q,team);// pintura propia y escuderias sin diseño: color 1, abajo y la punta de la trompa color 2, filete del color 3
+  const p=team.pat||0;if(p===4)return q.y>0.6?team.c1:team.c2;
+  if(q.y<0.3||q.z>2.35)return team.c2;if(p===2&&q.y>0.8)return team.c2;if(p===5&&Math.abs(q.x)>0.33&&((q.z*4+q.y*3)%1+1)%1<0.35)return team.c2;
+  if(p===6&&Math.abs(q.x)>0.33&&(Math.floor(q.z*6)+Math.floor(q.y*6))%2===0)return team.c2;
+  return q.y>0.43&&q.y<0.452?team.ui:team.c1;};
+ return q=>{switch(q.cl){
+  case 2:return dk;// halo negro
+  case 4:return q.y>0.36?base(q):dk;
+  case 5:return q.y>0.3&&q.ny>-0.2&&Math.abs(q.x)>0.25?team.c1:dk2;// ala de adelante: flaps de arriba con el color, abajo carbono
+  case 6:return Math.abs(q.x)>0.53||q.y>0.86?team.c1:dk2;
+  case 7:return q.r>0.19&&q.r<0.212?team.c1:dk;
+  default:if(q.y<0.1)return '#16171a';return base(q);}};}
+// que partes son carbono (mate, sin barniz): no depende de la escuderia, asi que se hornea una sola vez
+function f1nCarbon(q){return q.cl===2||(q.cl===4&&q.y<=0.36)||(q.cl===5&&!(q.y>0.3&&q.ny>-0.2&&Math.abs(q.x)>0.25))||(q.cl===6&&!(Math.abs(q.x)>0.53||q.y>0.86))||(q.cl===7&&!(q.r>0.19&&q.r<0.212))||(q.cl===0&&q.y<0.1);}
+let F1NSURF=null;
+function f1nSurf(){if(F1NSURF)return F1NSURF;const M=f1nMap(),W=M.W,n=W*W,img=new ImageData(W,W),D=img.data,q={cl:0,x:0,y:0,z:0,ny:0,r:0};
+ for(let i=0;i<n;i++){const j=M.src[i];if(j<0)continue;q.cl=M.cl[j];q.x=M.X[j];q.y=M.Y[j];q.z=M.Z[j];q.ny=M.NY[j];q.r=M.R[j];const cb=f1nCarbon(q),o=i*4;D[o]=cb?40:255;D[o+1]=cb?150:80;D[o+2]=0;D[o+3]=255;}
+ const c=document.createElement('canvas');c.width=c.height=W;c.getContext('2d').putImageData(img,0,0);const t=new THREE.CanvasTexture(c);t.anisotropy=MAXANI;t.userData={shared:true};return F1NSURF=t;}
+// mapa del atlas (una vez): para cada pixel la pieza y su punto 3D; despues cada pintura es solo pedir el color de cada pixel
+let F1NMAP=null;
+function f1nMap(){if(F1NMAP)return F1NMAP;const G=f1nBuild(),W=isTouch?512:1024,n=W*W,cl=new Uint8Array(n).fill(255),X=new Float32Array(n),Y=new Float32Array(n),Z=new Float32Array(n),NY=new Float32Array(n),R=new Float32Array(n);
+ for(const p of G.hi){if(p.k!=='paint')continue;const P=p.geo.attributes.position.array,N=p.geo.attributes.normal.array,U=p.geo.attributes.uv.array,I=p.geo.index.array,c0=p.c0,wh=p.g[0]==='w';
+  for(let t=0;t<I.length;t+=3){const a=I[t],b=I[t+1],c=I[t+2],pc=p.cl[a];
+   const ax=U[a*2]*W,ay=(1-U[a*2+1])*W,bx=U[b*2]*W,by=(1-U[b*2+1])*W,cx=U[c*2]*W,cy=(1-U[c*2+1])*W,den=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy);if(Math.abs(den)<1e-9)continue;
+   const x0=Math.max(0,Math.floor(Math.min(ax,bx,cx))),x1=Math.min(W-1,Math.ceil(Math.max(ax,bx,cx))),y0=Math.max(0,Math.floor(Math.min(ay,by,cy))),y1=Math.min(W-1,Math.ceil(Math.max(ay,by,cy)));
+   for(let py=y0;py<=y1;py++)for(let px=x0;px<=x1;px++){const sx=px+0.5,sy=py+0.5,l1=((by-cy)*(sx-cx)+(cx-bx)*(sy-cy))/den,l2=((cy-ay)*(sx-cx)+(ax-cx)*(sy-cy))/den,l3=1-l1-l2;
+    if(l1<-0.03||l2<-0.03||l3<-0.03)continue;const i=py*W+px;
+    const lx=P[a*3]*l1+P[b*3]*l2+P[c*3]*l3,ly=P[a*3+1]*l1+P[b*3+1]*l2+P[c*3+1]*l3,lz=P[a*3+2]*l1+P[b*3+2]*l2+P[c*3+2]*l3;
+    cl[i]=pc;X[i]=lx+c0[0];Y[i]=ly+c0[1];Z[i]=lz+c0[2];R[i]=wh?Math.hypot(ly,lz):0;NY[i]=N[a*3+1]*l1+N[b*3+1]*l2+N[c*3+1]*l3;}}}
+ // bordes: cada pixel vacio cerca de una isla copia al vecino (asi no se ven costuras)
+ const src=new Int32Array(n).fill(-1);for(let i=0;i<n;i++)if(cl[i]!==255)src[i]=i;
+ for(let it=0;it<3;it++){const nk=src.slice();for(let i=0;i<n;i++){if(src[i]>=0)continue;const px=i%W;for(const j of [i+1,i-1,i+W,i-W]){if(j<0||j>=n||Math.abs(j%W-px)>1)continue;if(src[j]>=0){nk[i]=src[j];break;}}}src.set(nk);}
+ return F1NMAP={W,cl,X,Y,Z,NY,R,src};}
+function f1nBake(key,col){if(F1NBK[key])return F1NBK[key];const M=f1nMap(),W=M.W,n=W*W,img=new ImageData(W,W),D=img.data,cc={};
+ const rgb=s=>cc[s]||(cc[s]=(()=>{const c=new THREE.Color(s);return [c.r*255,c.g*255,c.b*255];})()),q={cl:0,x:0,y:0,z:0,ny:0,r:0};
+ for(let i=0;i<n;i++){const c=M.cl[i];if(c===255)continue;q.cl=c;q.x=M.X[i];q.y=M.Y[i];q.z=M.Z[i];q.ny=M.NY[i];q.r=M.R[i];
+  let r=col(q);if(typeof r==='string')r=rgb(r);const s=c===0&&q.y>0.1?(1-0.25*clamp((0.34-q.y)/0.22,0,1))*(q.ny<-0.5?0.72:1):1,o=i*4;D[o]=r[0]*s;D[o+1]=r[1]*s;D[o+2]=r[2]*s;D[o+3]=255;}
+ // bordes entre colores un poco suavizados (menos serruchos)
+ const C=D.slice();for(let i=W;i<n-W;i++){if(M.cl[i]===255)continue;const o=i*4;let d=false;for(const j of [i+1,i-1,i+W,i-W])if(M.cl[j]!==255&&(C[j*4]!==C[o]||C[j*4+1]!==C[o+1]||C[j*4+2]!==C[o+2])){d=true;break;}
+  if(!d)continue;let a=0,b=0,e=0,k=0;for(const j of [i,i,i+1,i-1,i+W,i-W]){if(M.cl[j]===255)continue;a+=C[j*4];b+=C[j*4+1];e+=C[j*4+2];k++;}D[o]=a/k;D[o+1]=b/k;D[o+2]=e/k;}
+ for(let i=0;i<n;i++){const j=M.src[i];if(j>=0&&j!==i){D[i*4]=D[j*4];D[i*4+1]=D[j*4+1];D[i*4+2]=D[j*4+2];D[i*4+3]=255;}}
+ const t=tex(W,W,x=>x.putImageData(img,0,0));t.userData={shared:true};F1NBK[key]=t;return t;}
+function f1nKey(team){const lv=!team.pat&&F1N_LIV[teamOf(team).liv];return lv?'L|'+teamOf(team).liv+'|'+team.c1+'|'+team.c2:'O|'+JSON.stringify([team.c1,team.c2,team.ui,team.pat||0]);}
+// materiales de la pintura de una escuderia (cerca: textura horneada; lejos: colores en los vertices de la carroceria liviana)
+function f1nMats(team){const key=f1nKey(team);if(F1NM[key])return F1NM[key];const col=f1nCol(team);
+ const sf=f1nSurf(),hi=new THREE.MeshPhysicalMaterial({map:f1nBake(key,col),metalness:0.25,roughness:1,roughnessMap:sf,clearcoat:1,clearcoatMap:sf,clearcoatRoughness:0.06});hi.userData.shared=true;
+ const G=f1nBuild(),lo=G.lo.find(p=>p.k==='paint'),g=lo.geo.clone(),P=g.attributes.position.array,N=g.attributes.normal.array,C=new Float32Array(P.length),q={cl:0,x:0,y:0,z:0,nx:0,ny:0,nz:0,r:0},tc=new THREE.Color();
+ for(let i=0;i<P.length/3;i++){q.cl=lo.cl[i];q.x=P[i*3];q.y=P[i*3+1];q.z=P[i*3+2];q.nx=N[i*3];q.ny=N[i*3+1];q.nz=N[i*3+2];let r=col(q);tc.set(typeof r==='string'?r:'#'+new THREE.Color(r[0]/255,r[1]/255,r[2]/255).getHexString()).convertSRGBToLinear();C[i*3]=tc.r;C[i*3+1]=tc.g;C[i*3+2]=tc.b;}
+ g.setAttribute('color',new THREE.BufferAttribute(C,3));g.userData.shared=true;
+ const lm=new THREE.MeshStandardMaterial({vertexColors:true,metalness:0.3,roughness:0.35});lm.userData.shared=true;
+ return F1NM[key]={hi,lo:lm,loGeo:g};}
+// gomas: franja del compuesto en el costado (horneada una vez por compuesto)
+const F1NT={};
+function f1nTyre(ci){if(F1NT[ci])return F1NT[ci];const G=f1nBuild(),W=512,img=new ImageData(W,W),D=img.data,ok=new Uint8Array(W*W),cc=new THREE.Color(COMPOUNDS[ci]),band=[cc.r*255,cc.g*255,cc.b*255];
+ for(const p of G.hi){if(p.k!=='tire')continue;const P=p.geo.attributes.position.array,N=p.geo.attributes.normal.array,U=p.geo.attributes.uv.array,I=p.geo.index.array;
+  for(let t=0;t<I.length;t+=3){const a=I[t],b=I[t+1],c=I[t+2];const ax=U[a*2]*W,ay=(1-U[a*2+1])*W,bx=U[b*2]*W,by=(1-U[b*2+1])*W,cx=U[c*2]*W,cy=(1-U[c*2+1])*W,den=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy);if(Math.abs(den)<1e-9)continue;
+   const x0=Math.max(0,Math.floor(Math.min(ax,bx,cx))),x1=Math.min(W-1,Math.ceil(Math.max(ax,bx,cx))),y0=Math.max(0,Math.floor(Math.min(ay,by,cy))),y1=Math.min(W-1,Math.ceil(Math.max(ay,by,cy)));
+   for(let py=y0;py<=y1;py++)for(let px=x0;px<=x1;px++){const sx=px+0.5,sy=py+0.5,l1=((by-cy)*(sx-cx)+(cx-bx)*(sy-cy))/den,l2=((cy-ay)*(sx-cx)+(ax-cx)*(sy-cy))/den,l3=1-l1-l2;
+    if(l1<-0.03||l2<-0.03||l3<-0.03)continue;const y=P[a*3+1]*l1+P[b*3+1]*l2+P[c*3+1]*l3,z=P[a*3+2]*l1+P[b*3+2]*l2+P[c*3+2]*l3,nx=Math.abs(N[a*3]*l1+N[b*3]*l2+N[c*3]*l3),r=Math.hypot(y,z);
+    const st=nx>0.55&&r>0.278&&r<0.296,g=nx>0.55?30:22,o=(py*W+px)*4,k=st?band:[g,g,g+2];D[o]=k[0];D[o+1]=k[1];D[o+2]=k[2];D[o+3]=255;ok[py*W+px]=1;}}}
+ for(let it=0;it<3;it++){const nk=ok.slice();for(let i=0;i<W*W;i++){if(ok[i])continue;const px=i%W;for(const j of [i+1,i-1,i+W,i-W]){if(j<0||j>=W*W||Math.abs(j%W-px)>1)continue;if(ok[j]){D.set(D.subarray(j*4,j*4+4),i*4);nk[i]=1;break;}}}ok.set(nk);}
+ const m=new THREE.MeshStandardMaterial({map:tex(W,W,x=>x.putImageData(img,0,0)),roughness:0.9,envMapIntensity:0.25});m.map.userData={shared:true};m.userData.shared=true;return F1NT[ci]=m;}
+const F1N_RIM=new THREE.MeshStandardMaterial({color:'#24272c',metalness:0.85,roughness:0.32,envMapIntensity:1.1});F1N_RIM.userData.shared=true;
+const F1N_METAL=new THREE.MeshStandardMaterial({color:'#8d8f94',metalness:0.9,roughness:0.35});F1N_METAL.userData.shared=true;
+function makeCarN(team,num,name){const G=f1nBuild(),C=carGeos();
+ const root=new THREE.Group(),body=new THREE.Group();root.rotation.order='YXZ';root.add(body);const PM=f1nMats(team);
+ const lin=c=>new THREE.Color(c).convertSRGBToLinear();
+ const m2=new THREE.MeshPhysicalMaterial({color:lin(team.c2),metalness:0.3,roughness:0.3,clearcoat:1,clearcoatRoughness:0.08});
+ const mUi=new THREE.MeshStandardMaterial({color:lin(team.ui),metalness:0.2,roughness:0.35});
+ const keep=new Set(),mid=[],stock=[];
+ const mk=(geo,mat,parent,sh)=>{const o=new THREE.Mesh(geo,mat);o.castShadow=!!sh;o.receiveShadow=true;parent.add(o);return o;};
+ const matOf=k=>k==='paint'?PM.hi:k==='carbon'?MATS.carbon:k==='metal'?F1N_METAL:k==='rim'||k==='nut'?F1N_RIM:null;
+ const ci=RAIN?3:(num*7)%3,tyreM=f1nTyre(ci),tyres=[];
+ // alas que se rompen (como el auto de antes): cada una en su grupo con el punto de giro donde se engancha
+ const parts=[{}];const PIV={fwl:['fwL',[0.45,0.1,2.2]],fwr:['fwR',[-0.45,0.1,2.2]],rw:['rw',[0,0.6,-2.0]],drs:['drs',[0,0.95,-2.4]]};const grp={};
+ for(const g in PIV){const [k,piv]=PIV[g],pg=new THREE.Group(),inner=new THREE.Group();pg.add(inner);pg.position.set(...piv);inner.position.set(-piv[0],-piv[1],-piv[2]);body.add(pg);parts[0][k]=pg;grp[g]=inner;}
+ // ruedas: pivote (dobla) > giro (rueda); las tomas de freno doblan pero no giran
+ const wheels=[],fronts=[],wp={};
+ for(const p of G.hi)if(p.g[0]==='w'&&!wp[p.g]){const pv=new THREE.Group();pv.position.set(...p.c0);root.add(pv);const sp=new THREE.Group();pv.add(sp);wp[p.g]={pv,sp};wheels.push(sp);if(p.g[1]==='f')fronts.push(pv);}
+ let liv=null;
+ for(const p of G.hi){
+  if(p.g[0]==='w'){const W=wp[p.g];if(p.k==='tire'){const t=mk(p.geo,tyreM,W.sp,true);tyres.push(t);keep.add(t);}else{const o=mk(p.geo,matOf(p.k),W.sp,p.k==='paint');if(p.k==='paint')keep.add(o);else mid.push(o);}continue;}
+  if(p.g[0]==='s'){const W=wp['wf'+p.g[2]];if(W)mid.push(mk(p.geo,matOf(p.k),W.pv,false));continue;}
+  if(grp[p.g]){const o=mk(p.geo,matOf(p.k),grp[p.g],true);keep.add(o);continue;}
+  const o=mk(p.geo,matOf(p.k),body,p.k!=='metal');if(p.k==='paint'){liv=o;keep.add(o);}else if(p.k==='metal')mid.push(o);}
+ // piloto: casco, volante, brazos y guantes del auto de antes, un poco mas abajo (la cabina de este auto es mas baja)
+ const drv=new THREE.Group();drv.position.y=F1N_DY;body.add(drv);
+ const add=(geo,mat,sh)=>mk(geo,mat,drv,sh);
+ stock.push(add(C.swheel,MATS.carbon),add(C.swui,mUi),add(C.arms,new THREE.MeshStandardMaterial({color:lin(team.c1).multiplyScalar(0.55),roughness:0.8,envMapIntensity:0.4})),add(C.gloves,MATS.glove));
+ const helmet=[add(C.helmet,team.helm?helmMat(team):m2,true),add(C.ring,mUi),add(C.visor,MATS.visor)];keep.add(helmet[0]);
+ const lightM=new THREE.MeshStandardMaterial({color:'#300',emissive:'#ff2020',emissiveIntensity:0.6});mk(F1N_LIGHT(),lightM,body,false);
+ const brakeM=new THREE.MeshStandardMaterial({color:'#222',emissive:'#ff4a12',emissiveIntensity:0});
+ const blob=new THREE.Mesh(new THREE.PlaneGeometry(2.6,6.0),MATS.blob);blob.rotation.x=-PI/2;blob.position.y=0.03;root.add(blob);keep.add(blob);
+ const detail=[];root.traverse(o=>{if(o.isMesh&&!keep.has(o))detail.push(o);});mid.push(...stock);
+ return {root,body,wheels,fronts,lightM,brakeM,faces:[],spokes:[],blurs:[],covers:[],tyres,team,helmet,ci,blur:false,detail,far:false,stock,mid,liv,livHi:liv.geometry,livLo:PM.loGeo,livMs:[PM.hi,PM.lo],parts,dmg:{fl:0,fr:0,rw:0,lost:{}},wr:0.36,f1n:true};}
+const F1N_DY=-0.06;
+let F1N_LG=null;function F1N_LIGHT(){if(!F1N_LG){F1N_LG=new THREE.BoxGeometry(0.15,0.06,0.03);F1N_LG.translate(0,0.43,-2.66);F1N_LG.userData.shared=true;}return F1N_LG;}
+
+// v177: el F1 nuevo para todos; hasta que baja datos/f1n-1.json, el de antes (y se cambia solo cuando llega)
+function makeCar(team,num,name,opt){if(F1N_D)return makeCarN(team,num,name);bigLoad('f1n');const m=sel.q===1?makeCarUltra(team,num,name,opt):makeCarV42(team,num,name);m.bigWait=['f1n'];return m;}
 function makeCarUltra(team,num,name,opt){opt=opt||{};
  const root=new THREE.Group(),body=new THREE.Group();root.rotation.order='YXZ';root.add(body);
  const hiTex=!!opt.hero;const L=makeLivery(team,num,name,hiTex);
@@ -5930,11 +6064,12 @@ function makeRolls(team,num,name){
 // GT Sport RS (las mismas fisicas que todos los autos especiales) y cuando llegan se cambia solo (swapCar). Si no bajan, queda el GT.
 // v135: los dos monopatines (350 y 265 KB) tambien se bajan aparte: mono = el monopatin, monop = el piloto (el del codigo 3131 necesita los dos).
 // bigWait es la lista de archivos que le faltan a ese auto; cuando estan todos se cambia solo.
-const BIG={ray:{f:'datos/rayo-1.json',d:null,p:null},pg:{f:'datos/pagani-1.json',d:null,p:null},rr:{f:'datos/rolls-1.json',d:null,p:null},kc:{f:'datos/kcx-1.json',d:null,p:null},sn:{f:'datos/sian-1.json',d:null,p:null},bc:{f:'datos/chiron-1.json',d:null,p:null},mono:{f:'datos/mono-1.json',d:null,p:null},monop:{f:'datos/monop-1.json',d:null,p:null},pgf:{f:'datos/pagani-fino-1.json',d:null,p:null},burj:{f:'datos/burj-1.json',d:null,p:null}};// v137: pgf = Pagani fino (80 mil triangulos, solo en Ultra)
+const BIG={ray:{f:'datos/rayo-1.json',d:null,p:null},pg:{f:'datos/pagani-1.json',d:null,p:null},rr:{f:'datos/rolls-1.json',d:null,p:null},kc:{f:'datos/kcx-1.json',d:null,p:null},sn:{f:'datos/sian-1.json',d:null,p:null},bc:{f:'datos/chiron-1.json',d:null,p:null},mono:{f:'datos/mono-1.json',d:null,p:null},monop:{f:'datos/monop-1.json',d:null,p:null},pgf:{f:'datos/pagani-fino-1.json',d:null,p:null},burj:{f:'datos/burj-1.json',d:null,p:null},f1n:{f:'datos/f1n-1.json',d:null,p:null}};// v137: pgf = Pagani fino (80 mil triangulos, solo en Ultra)
 function bigLoad(k){const b=BIG[k];if(!b||b.d||b.p)return;
- b.p=fetch(b.f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{if(!d||!Array.isArray(d.parts)||(k==='mono'?!Array.isArray(d.mats):k!=='monop'&&k!=='burj'&&!Array.isArray(d.tex)))throw new Error('datos');
-  b.d=d;if(k==='ray')RAYO_D=d;else if(k==='pg')PAGANI_D=d;else if(k==='rr')RR_D=d;else if(k==='kc')KC_D=d;else if(k==='sn')SN_D=d;else if(k==='bc')BC_D=d;else if(k==='mono')MONO_D=d;else if(k==='monop')MONO_P=d;else if(k==='burj')BURJ_D=d;
+ b.p=fetch(b.f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{if(!d||!Array.isArray(d.parts)||(k==='mono'?!Array.isArray(d.mats):k!=='monop'&&k!=='burj'&&k!=='f1n'&&!Array.isArray(d.tex)))throw new Error('datos');
+  b.d=d;if(k==='ray')RAYO_D=d;else if(k==='pg')PAGANI_D=d;else if(k==='rr')RR_D=d;else if(k==='kc')KC_D=d;else if(k==='sn')SN_D=d;else if(k==='bc')BC_D=d;else if(k==='mono')MONO_D=d;else if(k==='monop')MONO_P=d;else if(k==='burj')BURJ_D=d;else if(k==='f1n')F1N_D=d;
   for(const c of cars)if(c.m&&c.m.bigWait&&c.m.bigWait.every(x=>BIG[x].d))swapCar(c);}).catch(()=>{}).finally(()=>{b.p=null;});}
+bigLoad('f1n');// v177: el F1 nuevo se baja apenas abre el juego
 function bigCar(ks,make,team,num,name){const miss=ks.filter(k=>!BIG[k].d);if(!miss.length)return make(team,num,name);miss.forEach(bigLoad);const m=makeSportsCar(team,num,name);m.bigWait=ks;return m;}
 function makeRayoL(team,num,name){return bigCar(['ray'],makeRayo,team,num,name);}
 function makePaganiL(team,num,name){return sel.q===1?bigCar(['pgf'],(t,n,nm)=>makePagani(t,n,nm,BIG.pgf.d),team,num,name):bigCar(['pg'],makePagani,team,num,name);}
@@ -6029,7 +6164,7 @@ function makeChiron(team,num,name){
 function makeChironL(team,num,name){return bigCar(['bc'],makeChiron,team,num,name);}
 function makeMonoL(team,num,name,pil){return bigCar(pil?['mono','monop']:['mono'],(t,n,nm)=>makeMono(t,n,nm,pil),team,num,name);}
 function addCockpit(car){const m=car.m;if(m.kit||m.mono||m.ray||m.pg||m.rr||m.kc||m.sn||m.bc)return;// v117: el Pagani trae su propio interior (tablero, volante, asientos)// monopatin: sin cabina, la camara va en los ojos del piloto
-m.kit=m.hyper?hyCockpit(m,m.team):m.sc4?sc4Cockpit(m,m.team):m.sl?slCockpit(m,m.team):m.f6?f6Cockpit(m,m.team):m.p911?p9Cockpit(m,m.team):f1Cockpit(m,m.team);m.kit.tilt.updateMatrix();for(const s of m.stock)s.visible=false;for(const g of m.glassM||[])g.visible=false;}
+m.kit=m.hyper?hyCockpit(m,m.team):m.sc4?sc4Cockpit(m,m.team):m.sl?slCockpit(m,m.team):m.f6?f6Cockpit(m,m.team):m.p911?p9Cockpit(m,m.team):f1Cockpit(m,m.team);if(m.f1n)m.kit.grp.position.y=-0.09;m.kit.tilt.updateMatrix();for(const s of m.stock)s.visible=false;for(const g of m.glassM||[])g.visible=false;}
 // camara trasera para los espejos: arriba de la cabeza mirando para atras (cada 2 cuadros; en el celu cada 4)
 function updateMirrors(){const c=player;if(!c||!c.m.kit||!(camMode===1||camMode===2)||!(state==='race'||state==='countdown'||state==='finished'))return;
  // v136: en Bajo los espejos no se dibujan (eran un 35% mas de trabajo con la camara de adentro) y en Medio la mitad de seguido
@@ -6095,7 +6230,7 @@ function tyreGrip(c){return (1+TYRE.grip[c.m.ci])*(1-0.28*Math.pow(clamp(c.tw,0,
 function wearTyres(c,dt,f){if(c.cheat)return;if(c.m.ci===3&&WET<0.4)f*=1+2.5*(0.4-WET)/0.4;// v99: las de lluvia en seco se gastan rapido
 c.tw=Math.min(1.15,c.tw+Math.abs(c.v)*dt/(track.L*TYRE.life[c.m.ci])*f);
  if(c.isPlayer&&c.tw>0.85&&!c.twWarn){c.twWarn=true;showMsg('Gomas gastadas · apretá B para boxes',2400);}}
-function setCompound(c,ci){c.m.ci=ci;const fm=wheelFace(ci,c.m.blur);for(const f of c.m.faces)f.material=fm;}
+function setCompound(c,ci){c.m.ci=ci;const fm=wheelFace(ci,c.m.blur);for(const f of c.m.faces)f.material=fm;if(c.m.tyres)for(const t of c.m.tyres)t.material=f1nTyre(ci);}
 // v104: los choques rompen mas (DMG_K) y con 100% de daño el auto no anda mas: se prende fuego y abandona la carrera
 // v145: el usuario pidio la mitad de daño por choque (un golpe que sacaba 40% ahora saca 20%); todo lo demas del daño queda igual
 const DMG_K=0.9;
@@ -6596,7 +6731,7 @@ function updateCarVisual(c,dt){
   if(off!==m.midOff){m.midOff=off;if(m.mid)for(const o of m.mid)o.visible=!off&&!m.far;if(m.smalls&&m.f1)for(const o of m.smalls)o.visible=(!off||!!o.userData.mid)&&m.lod<2;}}
  // v91: a mas de 110 m la carroceria liviana (de lejos se ve igual) y a mas de 65 m los otros autos no tiran sombra
  if(!c.isPlayer){const d2=m.root.position.distanceToSquared(camera.position);
-  if(m.liv){const lo=m.liv.geometry===m.livLo,k=sel.q===2?0.06:QUAL[sel.q].dens<1?0.3:1;if(!lo&&d2>12100*k)m.liv.geometry=m.livLo;else if(lo&&d2<8100*k)m.liv.geometry=m.livHi;}// v110: en Bajo y Medio la carroceria liviana desde 60 m
+  if(m.liv){const lo=m.liv.geometry===m.livLo,k=sel.q===2?0.06:QUAL[sel.q].dens<1?0.3:1;if(!lo&&d2>12100*k)m.liv.geometry=m.livLo;else if(lo&&d2<8100*k)m.liv.geometry=m.livHi;if(m.livMs)m.liv.material=m.livMs[m.liv.geometry===m.livLo?1:0];}// v110: en Bajo y Medio la carroceria liviana desde 60 m
   if(!m.shL){m.shL=[];m.root.traverse(o=>{if(o.isMesh&&o.castShadow)m.shL.push(o);});m.shOff=false;}
   const k2=sel.q===2?0:QUAL[sel.q].dens<1?0.35:1,off=m.shOff?d2>3025*k2:d2>4225*k2;if(off!==m.shOff){m.shOff=off;for(const o of m.shL)o.castShadow=!off;}}
  m.root.rotation.y=c.head+(c.isPlayer?c.steer*clamp(c.v/60,0,1)*0.06:0);
@@ -6699,7 +6834,7 @@ function updateCamera(dt){
  // TV Pod: justo arriba de la cabeza, mirando 8 grados hacia abajo: el halo cruza la pantalla y abajo se ven el volante, los espejos y las ruedas
  // en los autos de calle: camara 1 arriba del techo y camara 2 en la butaca
  else if(cm===1){p=c.pos.clone().addScaledVector(fc,c.m.gt?-0.2:-0.1);p.y=c.pos.y+(c.m.bc?1.5:c.m.sn?1.45:c.m.kc?1.45:c.m.rr?2.3:c.m.pg?1.5:c.m.mono?2.0:c.m.f6?1.68:c.m.gt?1.5:1.18);l=c.pos.clone().addScaledVector(fc,14);l.y=hA(c,14)-0.79;kk=1;}
- else if(cm===2){p=c.pos.clone().addScaledVector(fc,c.m.bc?-0.1:c.m.sn?-0.3:c.m.kc?-0.12:c.m.rr?-0.08:c.m.pg?-0.22:c.m.mono?0.12:c.m.p911?-0.45:c.m.sl?-0.62:c.m.f6?-0.12:c.m.sc4?-0.12:c.m.gt?-0.1:-0.08);p.y=c.pos.y+(c.m.bc?0.98:c.m.sn?0.9:c.m.kc?1.0:c.m.rr?1.52:c.m.pg?0.95:c.m.mono?1.7:c.m.p911?1.06:c.m.sl?1.06:c.m.f6?1.15:c.m.sc4?0.95:c.m.gt?1.0:0.88);l=c.pos.clone().addScaledVector(fc,30);l.y=hA(c,30)+(c.m.pg||c.m.rr?-0.9:0.78);kk=1;
+ else if(cm===2){p=c.pos.clone().addScaledVector(fc,c.m.bc?-0.1:c.m.sn?-0.3:c.m.kc?-0.12:c.m.rr?-0.08:c.m.pg?-0.22:c.m.mono?0.12:c.m.p911?-0.45:c.m.sl?-0.62:c.m.f6?-0.12:c.m.sc4?-0.12:c.m.gt?-0.1:-0.08);p.y=c.pos.y+(c.m.bc?0.98:c.m.sn?0.9:c.m.kc?1.0:c.m.rr?1.52:c.m.pg?0.95:c.m.mono?1.7:c.m.p911?1.06:c.m.sl?1.06:c.m.f6?1.15:c.m.sc4?0.95:c.m.gt?1.0:c.m.f1n?0.95:0.88);l=c.pos.clone().addScaledVector(fc,30);l.y=hA(c,30)+(c.m.pg||c.m.rr?-0.9:c.m.f1n?0.62:0.78);kk=1;
   // en el hiperauto y en el 911 el piloto va sentado a la izquierda
   const ox=c.m.bc?BC_OX:c.m.sn?SN_OX:c.m.kc?KC_OX:c.m.rr?RR_OX:c.m.pg?PG_OX:c.m.hyper?HY_OX:c.m.sc4?SC_OX:c.m.sl?SL_OX:c.m.f6?F6_OX:c.m.p911?P9_OX:0;if(ox){const rx=Math.cos(c.head)*ox,rz=-Math.sin(c.head)*ox;p.x+=rx;p.z+=rz;l.x+=rx;l.z+=rz;}}
  else{p=c.pos.clone().addScaledVector(f,-14);p.y=c.pos.y+9.5;l=c.pos.clone().addScaledVector(fc,8);l.y=hA(c,8)+0.5;kk=1-Math.exp(-dt*6);}
@@ -7515,6 +7650,7 @@ async function myEarn(kind,o,why){if(!NET.sess)return;const u=NET.sess.u;o=o||{}
 let hmMus=(()=>{try{return localStorage.getItem('gp3d_musica')!=='0';}catch(e){return true;}})();
 // v134: Licencias (en Configuracion): de quien es cada cosa que no hicimos nosotros y con que licencia (las CC BY piden nombrar al autor)
 const LICS=[
+ ['El auto de F1 (todos los autos de la carrera)','Modelo "F1 2025 McLaren MCL39" de shunqi en Sketchfab. Licencia CC BY 4.0. Adaptado para el juego: con menos triángulos, sin logos ni nombres de marca, con las alas que se rompen y pintado con los colores de cada escudería.','https://sketchfab.com/3d-models/f1-2025-mclaren-mcl39-c6194270002b401bb25be7e35ab56e34'],
  ['Rayo McQueen (código 9595)','Modelo "Rayo McQueen Modernizado" de Daniel Pachon en Sketchfab. Licencia CC BY 4.0. Adaptado para el juego (texturas y medidas). El personaje es de Disney·Pixar; este es un modelo hecho por un fan.','https://sketchfab.com/3d-models/rayo-mcqueen-modernizado-f0f84510ec89420abf6a4aa4a293879b'],
  ['Pagani Imola (código 2021)','Modelo "2021 Pagani Imola" de ddiaz-design en Sketchfab. Licencia CC BY-NC-SA 4.0 (sin fines de lucro). Adaptado para el juego: con menos triángulos y sin las partes que no se ven (en calidad Ultra, una versión más detallada).','https://sketchfab.com/3d-models/2021-pagani-imola-41d59a9e413944ba82e4a230db4c170c'],
  ['Rols Roise Culinan (código 1904)','Modelo "Rolls Royce Cullinan" de NewViStudios en Sketchfab. Licencia CC BY 4.0. Adaptado para el juego: sin los logos ni la estatuita del capó.','https://sketchfab.com/3d-models/rolls-royce-cullinan-61f16a1d5be2403abcdd8fa552f730f7'],
@@ -8339,7 +8475,7 @@ function reqShow(P){const box=$('reqBox'),key=P.map(p=>p.u+'@'+p.t).join('|');
 function visLoop(){clearTimeout(VIS.t);timEnsure();dlTick();if(!document.hidden)visPing();if(!document.hidden){maintCheck();reqCheck();if(Date.now()-VER.t>60000){VER.t=Date.now();verCheck();}else verShow();}VIS.t=setTimeout(visLoop,15000);}
 // v134: aviso de version nueva: en el sitio esta version.json con el numero de la ultima ({"v":134}); si es mas nueva que este juego aparece
 // un cartelito abajo (solo en la pantalla de inicio sin ventanas abiertas, nunca en carrera). Actualizar recarga con ?v=N para que no use la copia guardada.
-const GAME_V=176;var VER={n:0,hide:0,t:-1e9};
+const GAME_V=177;var VER={n:0,hide:0,t:-1e9};
 async function verCheck(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&Number.isInteger(j.v)&&j.v>GAME_V)VER.n=j.v;}}catch(e){}verShow();}
 function verShow(){$('verBar').classList.toggle('hidden',!(VER.n>GAME_V&&VER.n!==VER.hide&&state==='menu'&&!$('home').classList.contains('hidden')&&!document.querySelector('.modalwrap:not(.hidden)')));}
 $('verYes').onclick=()=>{location.href=location.pathname+'?v='+VER.n;};
